@@ -1,0 +1,263 @@
+{
+"app": "Putra Drink — Pangkalan Bun",
+"version": "1.0.0",
+"lastUpdated": "2026-12-02",
+"settings": {
+"operationalMode": "karyawan",
+"fixedStaffDaily": 80000,
+"bonusThresholdCups": 25,
+"bonusPerCup": 500,
+"selfOperationalDaily": 30000,
+"workingDaysPerMonth": 25,
+"initialCapitalSpecial": 5750000,
+"initialCapitalFull": 6500000,
+"activeModalTarget": 5750000
+},
+"coffeeBlend": {
+"id": "m-kopi-blend-siap",
+"name": "Kopi Blend Siap Pakai (1:4)",
+"yieldPortions": 5,
+"calculatedCostPerPortion": 1149,
+"ingredients": [
+{
+"id": "br-1",
+"materialId": "m-surya-super",
+"qty": 1
+},
+{
+"id": "br-2",
+"materialId": "m-nescafe-classic",
+"qty": 8
+}
+]
+},
+"materials": [
+{
+"id": "m-kopi-blend-siap",
+"name": "Kopi Blend Siap Pakai (1:4)",
+"category": "Kopi",
+"buyPrice": 1149,
+"packQty": 1,
+"unit": "porsi",
+"isBlendAuto": true
+},
+{
+"id": "m-crema-grosir",
+"name": "Creami / Crema (Grosir 1 kg)",
+"category": "Susu & Krimer",
+"buyPrice": 50000,
+"packQty": 1000,
+"unit": "gr",
+"isBlendAuto": false
+},
+{
+"id": "m-crema-eceran",
+"name": "Creami / Crema (Eceran Uji Coba)",
+"category": "Susu & Krimer",
+"buyPrice": 15600,
+"packQty": 100,
+"unit": "gr",
+"isBlendAuto": false
+},
+{
+"id": "m-aren-golden",
+"name": "Aren Golden",
+"category": "Gula & Sirup",
+"buyPrice": 26000,
+"packQty": 500,
+"unit": "gr",
+"isBlendAuto": false
+},
+{
+"id": "m-susu-ultra",
+"name": "Susu Ultra UHT",
+"category": "Susu & Krimer",
+"buyPrice": 24200,
+"packQty": 1000,
+"unit": "ml",
+"isBlendAuto": false
+},
+{
+"id": "m-surya-super",
+"name": "Mts Surya Super",
+"category": "Kopi",
+"buyPrice": 12700,
+"packQty": 10,
+"unit": "sachet",
+"isBlendAuto": false
+},
+{
+"id": "m-nescafe-classic",
+"name": "Nescafe Classic",
+"category": "Kopi",
+"buyPrice": 50350,
+"packQty": 90,
+"unit": "gr",
+"isBlendAuto": false
+},
+{
+"id": "m-nescafe-roast",
+"name": "Nescafe Roast",
+"category": "Kopi",
+"buyPrice": 14500,
+"packQty": 10,
+"unit": "sachet",
+"isBlendAuto": false
+},
+{
+"id": "m-kental-carnation",
+"name": "Kental Carnation (SKM)",
+"category": "Susu & Krimer",
+"buyPrice": 15800,
+"packQty": 488,
+"unit": "gr",
+"isBlendAuto": false
+},
+{
+"id": "m-sirup-moka",
+"name": "Sirup Moka",
+"category": "Gula & Sirup",
+"buyPrice": 25900,
+"packQty": 425,
+"unit": "ml",
+"isBlendAuto": false
+},
+{
+"id": "m-kemasan-es",
+"name": "Kemasan 16 oz + Es Batu + Utilitas",
+"category": "Kemasan & Es",
+"buyPrice": 1750,
+"packQty": 1,
+"unit": "set",
+"isBlendAuto": false
+}
+],
+"recipes": [
+{
+"id": "trial-signature-grosir-1cup",
+"name": "Signature Kopi Susu Gula Aren (Creami Grosir 1 kg)",
+"category": "Kopi",
+"sellingPrice": 10000,
+"score": 5,
+"calculatedHppPerCup": 6875,
+"notes": "Takaran murni 1 cup: 1 porsi Kopi Blend Siap Pakai (Rp1.149) + 20 gr Creami grosir 1 kg (Rp1.000) + 20 gr Aren Golden (Rp1.040) + 80 ml Susu Ultra (Rp1.936) + 1 set kemasan & es (Rp1.750) = Total HPP Rp6.875/cup.",
+"photo": "",
+"createdAt": "2026-11-28T15:00:00.000Z",
+"ingredients": [
+{
+"id": "ig-1",
+"materialId": "m-kopi-blend-siap",
+"qty": 1
+},
+{
+"id": "ig-2",
+"materialId": "m-crema-grosir",
+"qty": 20
+},
+{
+"id": "ig-3",
+"materialId": "m-aren-golden",
+"qty": 20
+},
+{
+"id": "ig-4",
+"materialId": "m-susu-ultra",
+"qty": 80
+},
+{
+"id": "ig-5",
+"materialId": "m-kemasan-es",
+"qty": 1
+}
+]
+},
+{
+"id": "trial-signature-eceran-1cup",
+"name": "Signature Kopi Susu Gula Aren (Creami Eceran Uji Coba)",
+"category": "Kopi",
+"sellingPrice": 10000,
+"score": 5,
+"calculatedHppPerCup": 8995,
+"notes": "Takaran 1 cup sama persis, memakai Creami Eceran Uji Coba 20 gr (Rp3.120). Total HPP Rp8.995/cup (lebih tinggi Rp2.120/cup dibanding grosir 1 kg).",
+"photo": "",
+"createdAt": "2026-11-28T14:20:00.000Z",
+"ingredients": [
+{
+"id": "ig-11",
+"materialId": "m-kopi-blend-siap",
+"qty": 1
+},
+{
+"id": "ig-12",
+"materialId": "m-crema-eceran",
+"qty": 20
+},
+{
+"id": "ig-13",
+"materialId": "m-aren-golden",
+"qty": 20
+},
+{
+"id": "ig-14",
+"materialId": "m-susu-ultra",
+"qty": 80
+},
+{
+"id": "ig-15",
+"materialId": "m-kemasan-es",
+"qty": 1
+}
+]
+}
+],
+"salesMenu": [
+{
+"id": "sp-aren",
+"name": "Kopi Susu Gula Aren (Signature)",
+"sellPrice": 10000,
+"hpp": 6875,
+"dailyQty": 16,
+"linkedLab": true
+},
+{
+"id": "sp-caramel",
+"name": "Kopi Susu Caramel / Vanilla",
+"sellPrice": 11000,
+"hpp": 6950,
+"dailyQty": 5,
+"linkedLab": false
+},
+{
+"id": "sp-americano",
+"name": "Es Kopi Hitam / Americano",
+"sellPrice": 8000,
+"hpp": 3650,
+"dailyQty": 4,
+"linkedLab": false
+},
+{
+"id": "sp-thaitea",
+"name": "Es Teh Susu / Thai Tea",
+"sellPrice": 9000,
+"hpp": 5200,
+"dailyQty": 4,
+"linkedLab": false
+},
+{
+"id": "sp-coklat",
+"name": "Es Coklat Klasik",
+"sellPrice": 10000,
+"hpp": 5800,
+"dailyQty": 3,
+"linkedLab": false
+},
+{
+"id": "sp-lemon",
+"name": "Es Teh Leci / Lemon Tea",
+"sellPrice": 8000,
+"hpp": 4100,
+"dailyQty": 3,
+"linkedLab": false
+}
+]
+}
