@@ -1,0 +1,3428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Putra Drink — Pangkalan Bun (Mobile App)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* =========================================================================
+       SISTEM DESAIN MOBILE STANDALONE & SOFT 3D GRADIENT (SLATE + KOPI HANGAT)
+       Fallback CSS lengkap agar tetap rapi saat offline tanpa internet
+       ========================================================================= */
+    :root {
+      --bg-canvas: #cbd5e1;
+      --bg-surface: #ffffff;
+      --bg-muted: #f8fafc;
+      --bg-warm: #fffbeb;
+      --bg-mint: #ecfdf5;
+      --bg-rose: #fff1f2;
+
+      --text-main: #1e293b;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+
+      --border-soft: #e2e8f0;
+      --border-strong: #94a3b8;
+      --border-amber: #fcd34d;
+      --border-mint: #6ee7b7;
+      --border-rose: #fda4af;
+
+      --coffee-primary: #92400e;
+      --coffee-hover: #78350f;
+      --coffee-soft: #fef3c7;
+      --emerald-primary: #047857;
+      --emerald-hover: #065f46;
+      --rose-primary: #be123c;
+
+      --radius-card: 10px;
+      --radius-btn: 8px;
+      --shadow-soft-3d: 0 2px 6px rgba(30, 41, 59, 0.08), 0 1px 2px rgba(30, 41, 59, 0.05);
+      --shadow-float: 0 10px 24px -4px rgba(30, 41, 59, 0.25);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: 82px;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       TOP NAVBAR DINAMIS BERBEDA SETIAP SECTION
+       ========================================================================= */
+    .section-top-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(30, 41, 59, 0.18);
+      transition: background 0.22s ease;
+    }
+
+    .navbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 11px 14px;
+    }
+
+    @media (min-width: 640px) {
+      .navbar-inner {
+        padding: 13px 20px;
+      }
+    }
+
+    .nav-theme-lab {
+      background: linear-gradient(135deg, #3b1c0a 0%, #78350f 65%, #92400e 100%);
+      border-bottom: 2px solid #451a03;
+    }
+
+    .nav-theme-racik {
+      background: linear-gradient(135deg, #451a03 0%, #92400e 65%, #b45309 100%);
+      border-bottom: 2px solid #78350f;
+    }
+
+    .nav-theme-galeri {
+      background: linear-gradient(135deg, #1e293b 0%, #334155 68%, #475569 100%);
+      border-bottom: 2px solid #0f172a;
+    }
+
+    .nav-theme-harga {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 68%, #0f766e 100%);
+      border-bottom: 2px solid #064e3b;
+    }
+
+    .nav-theme-simulasi {
+      background: linear-gradient(135deg, #1e293b 0%, #29384d 68%, #334155 100%);
+      border-bottom: 2px solid #0f172a;
+    }
+
+    .nav-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-title-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .nav-title-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .nav-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 0.69rem;
+      font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      white-space: nowrap;
+    }
+
+    .nav-sub {
+      margin: 3px 0 0;
+      font-size: 0.73rem;
+      color: rgba(255, 255, 255, 0.88);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: var(--radius-btn);
+      font-size: 0.73rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-bottom: 2px solid rgba(15, 23, 42, 0.35);
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      background-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .nav-btn-accent {
+      background-color: #fbbf24;
+      color: #1e293b;
+      border-color: #fcd34d;
+      border-bottom: 2px solid #b45309;
+    }
+
+    .nav-btn-accent:hover {
+      background-color: #f59e0b;
+    }
+
+    .nav-search-bar {
+      margin-top: 9px;
+      position: relative;
+    }
+
+    .nav-search-input {
+      width: 100%;
+      padding: 7px 12px 7px 32px;
+      border-radius: var(--radius-btn);
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: var(--text-main);
+      font-size: 0.82rem;
+    }
+
+    .nav-search-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.45);
+    }
+
+    .nav-search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       LAYOUT CONTAINER & SOFT 3D GRADIENT CARDS
+       ========================================================================= */
+    .page-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .page-container {
+        padding: 18px 20px;
+        gap: 16px;
+      }
+    }
+
+    .card-3d {
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft-3d);
+      padding: 13px;
+    }
+
+    @media (min-width: 640px) {
+      .card-3d {
+        padding: 16px;
+      }
+    }
+
+    .card-3d-warm {
+      background: linear-gradient(145deg, #fffbeb, #fef3c7);
+      border: 1px solid #fcd34d;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft-3d);
+      padding: 13px;
+    }
+
+    .card-title {
+      margin: 0 0 2px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .card-sub {
+      margin: 0;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .input-control,
+    .select-control,
+    .textarea-control {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-btn);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-control:focus,
+    .select-control:focus,
+    .textarea-control:focus {
+      outline: none;
+      border-color: var(--coffee-primary);
+      box-shadow: 0 0 0 3px rgba(146, 64, 14, 0.14);
+    }
+
+    .textarea-control {
+      min-height: 64px;
+      resize: vertical;
+    }
+
+    input[type="range"].mobile-slider {
+      width: 100%;
+      accent-color: var(--coffee-primary);
+      height: 24px;
+      cursor: pointer;
+    }
+
+    /* Tombol 3D Halus dengan Border Slate Bawah */
+    .btn-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-btn);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      border-bottom: 2px solid #94a3b8;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.08s ease, filter 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn-3d:hover {
+      filter: brightness(0.98);
+    }
+
+    .btn-3d:active {
+      transform: translateY(1px);
+    }
+
+    .btn-3d-coffee {
+      background: linear-gradient(180deg, #b45309 0%, #92400e 100%);
+      color: #ffffff;
+      border-color: #78350f;
+      border-bottom: 2px solid #451a03;
+    }
+
+    .btn-3d-emerald {
+      background: linear-gradient(180deg, #059669 0%, #047857 100%);
+      color: #ffffff;
+      border-color: #065f46;
+      border-bottom: 2px solid #064e3b;
+    }
+
+    .btn-3d-warm {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      color: #78350f;
+      border-color: #fbbf24;
+      border-bottom: 2px solid #d97706;
+    }
+
+    /* Tombol Ikon Saja (Pensil Edit & Tempat Sampah Hapus) */
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 33px;
+      height: 33px;
+      border-radius: var(--radius-btn);
+      border: 1px solid #cbd5e1;
+      border-bottom: 2px solid #94a3b8;
+      background-color: #ffffff;
+      color: var(--text-sub);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background-color: #f1f5f9;
+      color: var(--text-main);
+    }
+
+    .icon-btn-edit:hover {
+      background-color: #fef3c7;
+      border-color: #fbbf24;
+      color: #78350f;
+    }
+
+    .icon-btn-delete {
+      background-color: #fff1f2;
+      border-color: #fda4af;
+      border-bottom: 2px solid #f43f5e;
+      color: #be123c;
+    }
+
+    .icon-btn-delete:hover {
+      background-color: #ffe4e6;
+    }
+
+    .icon-btn-save {
+      background-color: #ecfdf5;
+      border-color: #6ee7b7;
+      border-bottom: 2px solid #10b981;
+      color: #047857;
+    }
+
+    /* Grid Metrik */
+    .metrics-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .metrics-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 640px) {
+      .metrics-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .stat-tile {
+      padding: 10px 11px;
+      border-radius: var(--radius-btn);
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+    }
+
+    .stat-tile-warm {
+      background-color: #fffbeb;
+      border-color: #fcd34d;
+    }
+
+    .stat-tile-mint {
+      background-color: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+
+    .stat-tile-rose {
+      background-color: #fff1f2;
+      border-color: #fda4af;
+    }
+
+    .stat-label {
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .stat-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .stat-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* Tabel Responsif */
+    .table-box {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-btn);
+      background-color: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.79rem;
+      text-align: left;
+    }
+
+    thead th {
+      background-color: #f1f5f9;
+      color: var(--text-sub);
+      font-weight: 700;
+      padding: 8px 10px;
+      border-bottom: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 0.69rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .chip-coffee {
+      background-color: #fef3c7;
+      color: #78350f;
+      border: 1px solid #fcd34d;
+    }
+
+    .chip-mint {
+      background-color: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+    }
+
+    .chip-slate {
+      background-color: #e2e8f0;
+      color: #334155;
+    }
+
+    /* Baris Bahan Racikan */
+    .ing-card {
+      padding: 9px 11px;
+      border-radius: var(--radius-btn);
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ing-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    @media (max-width: 500px) {
+      .ing-grid {
+        grid-template-columns: 1fr auto;
+      }
+      .ing-select-cell {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Kartu Galeri Resep & Foto */
+    .trial-list-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    @media (min-width: 640px) {
+      .trial-list-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .trial-item-card {
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft-3d);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .trial-item-card.selected-compare {
+      border-color: var(--coffee-primary);
+      box-shadow: 0 0 0 2px rgba(146, 64, 14, 0.25), var(--shadow-soft-3d);
+    }
+
+    .trial-photo {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      background-color: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .trial-photo-empty {
+      width: 100%;
+      height: 76px;
+      background: linear-gradient(135deg, #fef3c7 0%, #f1f5f9 100%);
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       BOTTOM NAVIGATION BAR TETAP (FIXED) — 5 TAB ICON-ONLY / RINGKAS
+       ========================================================================= */
+    .bottom-navbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background-color: #ffffff;
+      border-top: 1px solid #94a3b8;
+      box-shadow: 0 -4px 14px rgba(30, 41, 59, 0.12);
+    }
+
+    .bottom-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border: none;
+      background-color: transparent;
+      border-radius: var(--radius-btn);
+      color: var(--text-muted);
+      font-size: 0.65rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bottom-tab-btn.is-active {
+      background-color: #fef3c7;
+      color: #78350f;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       ERROR STRIP & TOAST UNDO (TANPA ALERT / CONFIRM)
+       ========================================================================= */
+    .error-strip {
+      background-color: #991b1b;
+      color: #ffffff;
+      padding: 9px 14px;
+      font-size: 0.79rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      width: calc(100% - 24px);
+      max-width: 520px;
+    }
+
+    .toast-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 13px;
+      border-radius: var(--radius-btn);
+      background-color: #1e293b;
+      color: #ffffff;
+      box-shadow: var(--shadow-float);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .toast-card-ok {
+      background-color: #064e3b;
+      border: 1px solid #10b981;
+    }
+
+    .toast-card-err {
+      background-color: #7f1d1d;
+      border: 1px solid #f87171;
+    }
+
+    .toast-undo {
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: none;
+      background-color: #fbbf24;
+      color: #1e293b;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Banner Error Runtime -->
+  <div id="globalErrorStrip" class="error-strip hidden" role="alert">
+    <span id="globalErrorMsg">Terjadi gangguan pada aplikasi.</span>
+    <button type="button" id="btnCloseErrorStrip" class="btn-3d" style="padding: 3px 8px; font-size: 0.72rem;">Tutup</button>
+  </div>
+
+  <!-- =====================================================================
+       TOP NAVBAR DINAMIS (BERUBAH TEMA, JUDUL, SUBJUDUL & AKSI TIAP SECTION)
+       ===================================================================== -->
+  <header id="dynamicTopNavbar" class="section-top-navbar nav-theme-lab">
+    <div class="navbar-inner">
+      <div class="nav-row-top">
+        <div class="nav-title-group">
+          <div class="nav-title-line">
+            <h1 id="topNavTitle" class="nav-title">Lab resep (per 1 cup)</h1>
+            <span id="topNavBadge" class="nav-pill">Takaran 1 Porsi</span>
+          </div>
+          <p id="topNavSubtitle" class="nav-sub">Semua bahan murni takaran 1 cup · Kopi blend diambil dari harga siap pakai</p>
+        </div>
+
+        <!-- Tombol Aksi Tab 1: Lab Resep -->
+        <div id="topNavActionsLab" class="nav-actions">
+          <button type="button" id="btnNavGoRacikKopi" class="nav-btn nav-btn-accent">
+            <span>Atur racikan kopi</span>
+          </button>
+        </div>
+
+        <!-- Tombol Aksi Tab 2: Racik Kopi -->
+        <div id="topNavActionsRacik" class="nav-actions hidden">
+          <button type="button" id="btnNavSyncBlendTop" class="nav-btn nav-btn-accent">
+            <span>Simpan ke harga kopi</span>
+          </button>
+        </div>
+
+        <!-- Tombol Aksi Tab 3: Galeri -->
+        <div id="topNavActionsGaleri" class="nav-actions hidden">
+          <button type="button" id="btnNavExportJson" class="nav-btn nav-btn-accent">
+            <span>Ekspor JSON</span>
+          </button>
+          <label for="globalImportJsonInput" class="nav-btn" style="margin: 0;">
+            <span>Impor</span>
+          </label>
+        </div>
+
+        <!-- Tombol Aksi Tab 4: Master Harga -->
+        <div id="topNavActionsHarga" class="nav-actions hidden">
+          <button type="button" id="btnNavAddBahan" class="nav-btn nav-btn-accent">
+            <span>+ Tambah bahan</span>
+          </button>
+        </div>
+
+        <!-- Tombol Aksi Tab 5: Simulasi -->
+        <div id="topNavActionsSimulasi" class="nav-actions hidden">
+          <button type="button" id="btnNavResetSim" class="nav-btn nav-btn-accent">
+            <span>Reset default</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bar Pencarian Khusus Tab Master Harga -->
+      <div id="topNavSearchWrap" class="nav-search-bar hidden">
+        <svg class="nav-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+        <input type="search" id="masterSearchInput" class="nav-search-input" placeholder="Cari bahan survei 28-11-2026: kopi blend, creami, aren, susu..." />
+      </div>
+    </div>
+  </header>
+
+  <input type="file" id="globalImportJsonInput" accept="application/json,.json" class="hidden" />
+
+  <!-- =====================================================================
+       SECTION 1: LAB RESEP (MURNI TAKARAN 1 CUP / 1 PORSI)
+       ===================================================================== -->
+  <section id="sectionLab" class="app-section" aria-label="Lab resep per 1 cup">
+    <div class="page-container">
+      <!-- Info Singkat Harga Kopi Siap Pakai & Tombol Preset 1 Cup -->
+      <div class="card-3d-warm" style="display: flex; flex-direction: column; gap: 9px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <div>
+            <h2 class="card-title" style="color: #78350f;">Preset resep per 1 cup (1 porsi)</h2>
+            <p class="card-sub" id="labCoffeeInfoLine">Kopi Blend Siap Pakai saat ini: <strong>Rp1.149 / porsi</strong> (hasil racikan terpisah)</p>
+          </div>
+          <button type="button" id="btnNewBlankRecipe" class="btn-3d" style="padding: 6px 10px; font-size: 0.74rem;">
+            Form kosong
+          </button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px;">
+          <button type="button" id="btnLoadPresetGrosir" class="btn-3d btn-3d-coffee" style="justify-content: space-between; padding: 9px 11px; text-align: left;">
+            <span>
+              <strong style="display: block; font-size: 0.79rem;">Kopi Susu Gula Aren (Grosir 1 kg)</strong>
+              <span style="font-size: 0.69rem; font-weight: 400; color: #fde68a;">1 porsi kopi + 20gr Creami + 20gr Aren + 80ml Susu</span>
+            </span>
+            <span class="chip" style="background: #fbbf24; color: #1e293b;">HPP Rp6.875</span>
+          </button>
+
+          <button type="button" id="btnLoadPresetEceran" class="btn-3d btn-3d-warm" style="justify-content: space-between; padding: 9px 11px; text-align: left;">
+            <span>
+              <strong style="display: block; font-size: 0.79rem;">Kopi Susu Gula Aren (Eceran Uji Coba)</strong>
+              <span style="font-size: 0.69rem; font-weight: 400; color: #92400e;">Takaran 1 cup sama, pakai Creami eceran 100 gr</span>
+            </span>
+            <span class="chip chip-slate">HPP Rp8.995</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ringkasan HPP & Laba Per 1 Cup Real-Time -->
+      <div class="card-3d">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px;">
+          <div>
+            <h2 class="card-title">Ringkasan biaya &amp; laba per 1 cup</h2>
+            <p class="card-sub">Dihitung langsung dari jumlah gramasi / ml / porsi per gelas</p>
+          </div>
+          <span class="chip chip-coffee">1 Cup / Porsi</span>
+        </div>
+
+        <div class="metrics-grid-2">
+          <div class="stat-tile stat-tile-warm">
+            <span class="stat-label">Total HPP per 1 cup</span>
+            <span id="labHppPerCup" class="stat-value">Rp6.875</span>
+            <span id="labHppDetailSub" class="stat-sub">Bahan + kemasan &amp; es per gelas</span>
+          </div>
+          <div class="stat-tile stat-tile-mint">
+            <span class="stat-label">Laba kotor / cup</span>
+            <span id="labGrossPerCup" class="stat-value">+Rp3.125</span>
+            <span id="labMarginSub" class="stat-sub">Jual Rp10.000 · Margin 31,3%</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Biaya kopi per cup</span>
+            <span id="labCoffeePerCup" class="stat-value">Rp1.149</span>
+            <span class="stat-sub">1 porsi Kopi Blend Siap Pakai</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Laba bersih @ 35 cup/hari</span>
+            <span id="labNet35Cup" class="stat-value">+Rp11.875</span>
+            <span class="stat-sub">Setelah HPP &amp; hak karyawan Rp97.500</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Racikan Bahan Per 1 Cup -->
+      <div class="card-3d" style="display: flex; flex-direction: column; gap: 11px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <div>
+            <h2 class="card-title" id="labFormHeading">Form resep (takaran per 1 cup)</h2>
+            <p class="card-sub" id="labFormStatusSub">Mode buat resep baru</p>
+          </div>
+          <button type="button" id="btnAddRecipeRow" class="btn-3d btn-3d-warm" style="padding: 6px 10px; font-size: 0.77rem;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>+ Tambah bahan</span>
+          </button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px;">
+          <div>
+            <label for="recipeNameInput" class="field-label">Nama varian resep</label>
+            <input type="text" id="recipeNameInput" class="input-control" placeholder="Contoh: Kopi Susu Gula Aren" />
+          </div>
+          <div>
+            <label for="recipeCategorySelect" class="field-label">Kategori menu</label>
+            <select id="recipeCategorySelect" class="select-control">
+              <option value="Kopi">Kopi</option>
+              <option value="Non-Kopi">Non-Kopi</option>
+            </select>
+          </div>
+          <div>
+            <label for="recipeSellPriceInput" class="field-label">Harga jual (Rp / cup)</label>
+            <input type="number" id="recipeSellPriceInput" class="input-control" min="0" step="500" value="10000" />
+          </div>
+          <div>
+            <label for="recipeScoreSelect" class="field-label">Skor cicip rasa (1–5)</label>
+            <select id="recipeScoreSelect" class="select-control">
+              <option value="5" selected>5 / 5 — Sangat enak &amp; siap jual</option>
+              <option value="4">4 / 5 — Pas &amp; mantap</option>
+              <option value="3">3 / 5 — Cukup, perlu sedikit koreksi</option>
+              <option value="2">2 / 5 — Kurang pas</option>
+              <option value="1">1 / 5 — Perlu racik ulang</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Baris-baris Bahan Per 1 Cup -->
+        <div id="recipeRowsContainer" style="display: flex; flex-direction: column; gap: 7px;"></div>
+
+        <!-- Foto Kamera HP & Catatan -->
+        <div style="display: grid; grid-template-columns: 1fr; gap: 9px; padding-top: 8px; border-top: 1px solid #e2e8f0;">
+          <div>
+            <label for="recipePhotoInput" class="field-label">Foto hasil seduh (kamera HP / galeri)</label>
+            <input type="file" id="recipePhotoInput" accept="image/*" class="input-control" style="padding: 6px;" />
+            <span class="field-hint">Otomatis dikompresi via Canvas agar cepat &amp; hemat memori.</span>
+          </div>
+
+          <div id="recipePhotoPreviewBox" class="hidden" style="padding: 9px; border-radius: var(--radius-btn); background-color: #f8fafc; border: 1px solid #cbd5e1;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+              <span style="font-size: 0.75rem; font-weight: 600; color: var(--text-sub);">Pratinjau foto hasil seduh</span>
+              <button type="button" id="btnRemoveRecipePhoto" class="icon-btn icon-btn-delete" title="Hapus foto" aria-label="Hapus foto">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+            <img id="recipePhotoPreviewImg" src="" alt="Pratinjau hasil uji coba resep" style="max-height: 170px; border-radius: 6px; object-fit: cover;" />
+          </div>
+
+          <div>
+            <label for="recipeNotesInput" class="field-label">Catatan uji coba &amp; karakter rasa</label>
+            <textarea id="recipeNotesInput" class="textarea-control" placeholder="Catat keseimbangan pahit kopi, manis aren, tingkat creamy, atau saran perbaikan..."></textarea>
+          </div>
+        </div>
+
+        <button type="button" id="btnSaveRecipeTrial" class="btn-3d btn-3d-emerald" style="padding: 10px 14px; font-size: 0.86rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span id="btnSaveRecipeLabel">Simpan ke Galeri Resep</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 2: RACIK KOPI BLEND (TERPISAH -> OTOMATIS JADI HARGA 1 PORSI)
+       ===================================================================== -->
+  <section id="sectionRacik" class="app-section hidden" aria-label="Racik biang kopi blend">
+    <div class="page-container">
+      <!-- Ringkasan Harga Kopi Setelah Diracik -->
+      <div class="card-3d-warm" style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+          <div>
+            <h2 class="card-title" style="color: #78350f;">Harga kopi setelah diracik (per 1 porsi)</h2>
+            <p class="card-sub">Hasil racikan otomatis menjadi 1 bahan siap pakai di Master Harga &amp; Lab Resep</p>
+          </div>
+          <span class="chip chip-coffee">Rasio 1 : 4</span>
+        </div>
+
+        <div class="metrics-grid-2">
+          <div class="stat-tile" style="background-color: #ffffff;">
+            <span class="stat-label">Total biaya 1 batch racikan</span>
+            <span id="blendTotalBatchVal" class="stat-value">Rp5.745</span>
+            <span id="blendTotalWeightSub" class="stat-sub">Total bubuk: 10,0 gr (2 gr + 8 gr)</span>
+          </div>
+          <div class="stat-tile stat-tile-mint">
+            <span class="stat-label">Harga kopi per 1 porsi (cup)</span>
+            <span id="blendPerPortionVal" class="stat-value">Rp1.149 / porsi</span>
+            <span id="blendPerPortionSub" class="stat-sub">Rp5.745 &divide; 5 porsi (2,0 gr/cup)</span>
+          </div>
+        </div>
+
+        <button type="button" id="btnSyncBlendToMaster" class="btn-3d btn-3d-emerald" style="padding: 10px 14px; font-size: 0.84rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span id="btnSyncBlendLabel">Simpan ke Master Harga sebagai Kopi Blend (Rp1.149/porsi)</span>
+        </button>
+      </div>
+
+      <!-- Form Komposisi Racikan Kopi Blend -->
+      <div class="card-3d" style="display: flex; flex-direction: column; gap: 11px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <div>
+            <h2 class="card-title">Komposisi bahan racikan kopi</h2>
+            <p class="card-sub">Default: 1 bungkus Mts Surya Super (2 gr) + 8 gr Nescafe Classic = 5 porsi</p>
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" id="btnResetDefaultBlend" class="btn-3d" style="padding: 6px 10px; font-size: 0.74rem;">
+              Reset 1:4 (5 porsi)
+            </button>
+            <button type="button" id="btnAddBlendRow" class="btn-3d btn-3d-warm" style="padding: 6px 10px; font-size: 0.74rem;">
+              + Tambah kopi
+            </button>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 9px;">
+          <div>
+            <label for="blendNameInput" class="field-label">Nama bahan di Master Harga</label>
+            <input type="text" id="blendNameInput" class="input-control" value="Kopi Blend Siap Pakai (1 Porsi)" />
+          </div>
+          <div>
+            <label for="blendYieldPortionsInput" class="field-label">Hasil jadi berapa porsi (cup)?</label>
+            <input type="number" id="blendYieldPortionsInput" class="input-control" min="1" step="1" value="5" />
+            <span class="field-hint">Biaya total racikan akan dibagi angka porsi ini.</span>
+          </div>
+        </div>
+
+        <div id="blendRowsContainer" style="display: flex; flex-direction: column; gap: 7px;"></div>
+      </div>
+
+      <!-- Kalkulator Stok: Jika Pakai 1 Kemasan Nescafe Penuh (90 gr) -->
+      <div class="card-3d" style="display: flex; flex-direction: column; gap: 10px;">
+        <div>
+          <h2 class="card-title">Kalkulator stok: jika pakai 1 kemasan Nescafe penuh</h2>
+          <p class="card-sub">Hitung berapa bungkus Kopi Surya (2 gr/bks) yang dibutuhkan untuk perbandingan 1 : 4</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;">
+          <div>
+            <label for="packNescafeGrInput" class="field-label">Berat 1 kemasan Nescafe (gr)</label>
+            <input type="number" id="packNescafeGrInput" class="input-control" min="1" step="1" value="90" />
+          </div>
+          <div>
+            <label for="packDosePerCupInput" class="field-label">Takaran bubuk blend / cup (gr)</label>
+            <input type="number" id="packDosePerCupInput" class="input-control" min="0.5" step="0.5" value="2" />
+            <span class="field-hint">10 gr racikan &divide; 5 porsi = <strong>2 gr/cup</strong></span>
+          </div>
+        </div>
+
+        <div class="metrics-grid-2">
+          <div class="stat-tile stat-tile-warm">
+            <span class="stat-label">Rasio 1 : 4 Berat (1 bagian Surya)</span>
+            <span id="packWeightSuryaVal" class="stat-value">11,25 sachet (22,5 gr)</span>
+            <span id="packWeightCostSub" class="stat-sub">Surya Rp14.288 + Nescafe Rp50.350 = Rp64.638</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Rasio 1 : 4 Harga (1/4 nilai Rp)</span>
+            <span id="packPriceSuryaVal" class="stat-value">9,91 sachet (&plusmn;10 bks)</span>
+            <span id="packPriceCostSub" class="stat-sub">10 bks Surya Rp12.700 + Nescafe Rp50.350 = Rp63.050</span>
+          </div>
+        </div>
+
+        <div class="stat-tile stat-tile-mint">
+          <span class="stat-label">Estimasi total porsi dari 1 kemasan penuh (90 gr Nescafe + 22,5 gr Surya = 112,5 gr)</span>
+          <span id="packTotalCupsVal" class="stat-value">56 porsi (&plusmn; Rp1.149 / porsi)</span>
+          <span id="packTotalCupsSub" class="stat-sub">Setara 11,25 kali seduh batch @ 5 porsi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 3: GALERI & PERBANDINGAN BERDAMPINGAN
+       ===================================================================== -->
+  <section id="sectionGaleri" class="app-section hidden" aria-label="Galeri dan perbandingan resep">
+    <div class="page-container">
+      <!-- Panel Perbandingan Berdampingan (2 Resep) -->
+      <div id="sideBySideCard" class="card-3d-warm hidden" style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+          <div>
+            <h2 class="card-title" style="color: #78350f;">Perbandingan berdampingan (2 resep)</h2>
+            <p class="card-sub">Bandingkan foto, takaran per 1 cup, skor rasa &amp; HPP</p>
+          </div>
+          <button type="button" id="btnResetComparePick" class="btn-3d" style="padding: 5px 9px; font-size: 0.74rem;">
+            Lepas pilihan
+          </button>
+        </div>
+
+        <div class="table-box">
+          <table>
+            <thead id="sideBySideThead"></thead>
+            <tbody id="sideBySideTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Daftar Kartu Galeri Resep -->
+      <div class="card-3d" style="display: flex; flex-direction: column; gap: 11px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <div>
+            <h2 class="card-title">Galeri hasil uji coba resep</h2>
+            <p class="card-sub">Centang 2 resep untuk membandingkan · Ikon pensil untuk edit · Sampah untuk hapus</p>
+          </div>
+          <span id="compareSelectedBadge" class="chip chip-coffee">0 / 2 dipilih</span>
+        </div>
+
+        <div id="galeriCardsGrid" class="trial-list-grid"></div>
+        <div id="galeriEmptyState" class="hidden" style="text-align: center; padding: 22px 12px; color: var(--text-muted); font-size: 0.83rem;">
+          Belum ada resep tersimpan di galeri. Silakan simpan racikan dari tab Lab resep.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 4: MASTER HARGA BAHAN (SURVEI 28-11-2026 + KOPI BLEND)
+       ===================================================================== -->
+  <section id="sectionHarga" class="app-section hidden" aria-label="Master harga bahan">
+    <div class="page-container">
+      <!-- Form Tambah Bahan Baru -->
+      <div class="card-3d">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px;">
+          <div>
+            <h2 class="card-title">Tambah bahan baru</h2>
+            <p class="card-sub">Harga satuan otomatis dihitung dari Harga Beli &divide; Isi Kemasan</p>
+          </div>
+          <button type="button" id="btnResetSurveyMaster" class="btn-3d" style="padding: 5px 9px; font-size: 0.74rem;">
+            Reset survei 28-11-2026
+          </button>
+        </div>
+
+        <form id="formNewMasterItem" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 9px; align-items: end;">
+          <div>
+            <label for="newMasterName" class="field-label">Nama bahan</label>
+            <input type="text" id="newMasterName" class="input-control" placeholder="Contoh: Bubuk Coklat" required />
+          </div>
+          <div>
+            <label for="newMasterBuyPrice" class="field-label">Harga beli (Rp)</label>
+            <input type="number" id="newMasterBuyPrice" class="input-control" min="0" step="50" placeholder="25000" required />
+          </div>
+          <div>
+            <label for="newMasterPackQty" class="field-label">Isi kemasan</label>
+            <input type="number" id="newMasterPackQty" class="input-control" min="0.01" step="any" placeholder="500" required />
+          </div>
+          <div>
+            <label for="newMasterUnit" class="field-label">Satuan</label>
+            <select id="newMasterUnit" class="select-control">
+              <option value="gr">gr</option>
+              <option value="ml">ml</option>
+              <option value="porsi">porsi</option>
+              <option value="bungkus">bungkus</option>
+              <option value="sachet">sachet</option>
+              <option value="set">set</option>
+            </select>
+          </div>
+          <div>
+            <button type="submit" class="btn-3d btn-3d-emerald" style="width: 100%;">Simpan bahan</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tabel Master Harga Bahan -->
+      <div class="card-3d">
+        <div style="margin-bottom: 9px;">
+          <h2 class="card-title">Master harga bahan (Survei 28-11-2026)</h2>
+          <p class="card-sub">Baris paling atas adalah <strong>Kopi Blend Siap Pakai</strong> hasil dari tab Racik kopi</p>
+        </div>
+
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Bahan</th>
+                <th>Harga beli</th>
+                <th>Kemasan</th>
+                <th>Harga / satuan</th>
+                <th style="text-align: right; width: 84px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="masterTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 5: SIMULASI PENJUALAN & SOP 6 MENU
+       ===================================================================== -->
+  <section id="sectionSimulasi" class="app-section hidden" aria-label="Simulasi penjualan dan SOP">
+    <div class="page-container">
+      <!-- Parameter Usaha & Gaji Karyawan -->
+      <div class="card-3d" style="display: flex; flex-direction: column; gap: 11px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <div>
+            <h2 class="card-title">Parameter usaha &amp; gaji karyawan</h2>
+            <p class="card-sub">Hak tetap Rp80.000/hari + bonus Rp500/cup jika penjualan &ge; 25 cup</p>
+          </div>
+          <button type="button" id="btnPullHppFromLab" class="btn-3d btn-3d-warm" style="padding: 6px 10px; font-size: 0.75rem;">
+            Ambil HPP dari Lab resep
+          </button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 9px;">
+          <div>
+            <label for="simSellInput" class="field-label">Harga jual / cup (Rp)</label>
+            <input type="number" id="simSellInput" class="input-control" min="0" step="500" value="10000" />
+          </div>
+          <div>
+            <label for="simHppInput" class="field-label">HPP per cup (Rp)</label>
+            <input type="number" id="simHppInput" class="input-control" min="0" step="25" value="6875" />
+          </div>
+          <div>
+            <label for="simFixedStaffInput" class="field-label">Gaji tetap / hari (Rp)</label>
+            <input type="number" id="simFixedStaffInput" class="input-control" min="0" step="5000" value="80000" />
+          </div>
+          <div>
+            <label for="simMinBonusCupInput" class="field-label">Target min bonus (cup)</label>
+            <input type="number" id="simMinBonusCupInput" class="input-control" min="1" step="1" value="25" />
+          </div>
+          <div>
+            <label for="simBonusRateInput" class="field-label">Bonus / cup (Rp)</label>
+            <input type="number" id="simBonusRateInput" class="input-control" min="0" step="100" value="500" />
+          </div>
+          <div>
+            <label for="simModalInput" class="field-label">Modal awal usaha (Rp)</label>
+            <input type="number" id="simModalInput" class="input-control" min="0" step="100000" value="6500000" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulasi Harian (15 - 75 Cup) -->
+      <div class="card-3d" style="display: flex; flex-direction: column; gap: 11px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+          <div>
+            <h2 class="card-title">Simulasi harian (15–75 cup)</h2>
+            <p class="card-sub">Geser slider atau pilih tombol cepat volume harian</p>
+          </div>
+          <span id="simBonusStatusBadge" class="chip chip-mint">Bonus aktif</span>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+          <button type="button" class="btn-3d sim-quick-cup" data-cups="15" style="padding: 5px 9px; font-size: 0.73rem;">15 cup (Sepi)</button>
+          <button type="button" class="btn-3d sim-quick-cup" data-cups="25" style="padding: 5px 9px; font-size: 0.73rem;">25 cup (Target)</button>
+          <button type="button" class="btn-3d sim-quick-cup" data-cups="35" style="padding: 5px 9px; font-size: 0.73rem;">35 cup (Normal)</button>
+          <button type="button" class="btn-3d sim-quick-cup" data-cups="55" style="padding: 5px 9px; font-size: 0.73rem;">55 cup (Ramai)</button>
+          <button type="button" class="btn-3d sim-quick-cup" data-cups="75" style="padding: 5px 9px; font-size: 0.73rem;">75 cup (Puncak)</button>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <input type="range" id="simCupSlider" class="mobile-slider" min="15" max="75" step="1" value="35" style="flex: 1;" />
+          <input type="number" id="simCupInput" class="input-control" min="0" max="500" step="1" value="35" style="width: 78px; text-align: center; font-weight: 700;" />
+          <span style="font-size: 0.81rem; font-weight: 600;">cup</span>
+        </div>
+
+        <div class="metrics-grid-3">
+          <div class="stat-tile">
+            <span class="stat-label">Pos 1 · Putaran Bahan (HPP)</span>
+            <span id="simPos1Hpp" class="stat-value">Rp240.625</span>
+            <span id="simPos1Sub" class="stat-sub">35 cup &times; Rp6.875</span>
+          </div>
+          <div class="stat-tile stat-tile-warm">
+            <span class="stat-label">Pos 2 · Hak Karyawan</span>
+            <span id="simPos2Staff" class="stat-value">Rp97.500</span>
+            <span id="simPos2Sub" class="stat-sub">Tetap Rp80.000 + bonus Rp17.500</span>
+          </div>
+          <div id="simPos3Tile" class="stat-tile stat-tile-mint">
+            <span class="stat-label">Pos 3 · Kas Bersih Pemilik</span>
+            <span id="simPos3Net" class="stat-value">+Rp11.875</span>
+            <span id="simPos3OmzetSub" class="stat-sub">Dari omzet Rp350.000</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyeksi Bulanan (25 Hari Kerja) & Estimasi Balik Modal -->
+      <div class="card-3d" style="display: flex; flex-direction: column; gap: 11px;">
+        <div>
+          <h2 class="card-title">Proyeksi bulanan (25 hari kerja) &amp; balik modal</h2>
+          <p class="card-sub">Pilih skenario campuran harian dalam 1 bulan operasional</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px;">
+          <button type="button" id="btnMonthScenA" class="btn-3d" style="flex-direction: column; padding: 8px 6px; font-size: 0.73rem;">
+            <span>Skenario A</span>
+            <span style="font-weight: 400; color: var(--text-muted);">735 cup/bln</span>
+          </button>
+          <button type="button" id="btnMonthScenB" class="btn-3d btn-3d-coffee" style="flex-direction: column; padding: 8px 6px; font-size: 0.73rem;">
+            <span>Skenario B</span>
+            <span style="font-weight: 400; color: #fde68a;">1.105 cup/bln</span>
+          </button>
+          <button type="button" id="btnMonthScenC" class="btn-3d" style="flex-direction: column; padding: 8px 6px; font-size: 0.73rem;">
+            <span>Skenario C</span>
+            <span style="font-weight: 400; color: var(--text-muted);">1.475 cup/bln</span>
+          </button>
+        </div>
+
+        <div class="metrics-grid-2">
+          <div class="stat-tile">
+            <span class="stat-label">Omzet bulanan (25 hari)</span>
+            <span id="simMonthOmzetVal" class="stat-value">Rp0</span>
+            <span id="simMonthCupsSub" class="stat-sub">0 cup/bulan</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Total gaji &amp; bonus bulanan</span>
+            <span id="simMonthStaffVal" class="stat-value">Rp0</span>
+            <span id="simMonthStaffSub" class="stat-sub">Tetap + bonus</span>
+          </div>
+          <div id="simMonthNetTile" class="stat-tile stat-tile-mint">
+            <span class="stat-label">Laba bersih bulanan</span>
+            <span id="simMonthNetVal" class="stat-value">Rp0</span>
+            <span class="stat-sub">Kas bersih sebelum balik modal</span>
+          </div>
+          <div class="stat-tile stat-tile-warm">
+            <span class="stat-label">Estimasi balik modal</span>
+            <span id="simPaybackVal" class="stat-value">-</span>
+            <span id="simPaybackSub" class="stat-sub">Modal &divide; laba bulanan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOP Rombong Motor & 6 Menu Putra Drink -->
+      <div class="card-3d" style="display: flex; flex-direction: column; gap: 9px;">
+        <div>
+          <h2 class="card-title">SOP rombong motor &amp; 6 menu Putra Drink</h2>
+          <p class="card-sub">5 botol fliptop 1L + 1 botol sirup kecil di rak atas &amp; coolbox di bawah</p>
+        </div>
+        <div class="metrics-grid-2">
+          <div class="stat-tile stat-tile-warm">
+            <strong style="font-size: 0.81rem; display: block;">3 Menu Kopi</strong>
+            <span class="stat-sub">1. Kopi Susu Gula Aren · 2. Kopi Susu Caramel/Vanilla · 3. Es Kopi Hitam</span>
+          </div>
+          <div class="stat-tile stat-tile-mint">
+            <strong style="font-size: 0.81rem; display: block;">3 Menu Non-Kopi</strong>
+            <span class="stat-sub">4. Es Teh Susu / Thai Tea · 5. Es Coklat Klasik · 6. Es Teh Leci / Lemon Tea</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; border-top: 1px solid #e2e8f0;">
+          <span id="storageEngineLabel" style="font-size: 0.73rem; color: var(--text-muted);">Penyimpanan lokal siap</span>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" id="btnSimExportJson" class="btn-3d" style="padding: 5px 9px; font-size: 0.74rem;">Ekspor JSON</button>
+            <label for="globalImportJsonInput" class="btn-3d" style="padding: 5px 9px; font-size: 0.74rem; margin: 0;">Impor JSON</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       BOTTOM NAVIGATION BAR TETAP (FIXED) — 5 SECTION MOBILE
+       ===================================================================== -->
+  <nav class="bottom-navbar" aria-label="Navigasi bawah aplikasi mobile">
+    <div class="bottom-nav-inner">
+      <button type="button" id="navTabLab" class="bottom-tab-btn is-active" aria-current="page">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+        </svg>
+        <span>Lab resep</span>
+      </button>
+
+      <button type="button" id="navTabRacik" class="bottom-tab-btn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-7v3m4-3v3m4-3v3" />
+        </svg>
+        <span>Racik kopi</span>
+      </button>
+
+      <button type="button" id="navTabGaleri" class="bottom-tab-btn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span>Galeri</span>
+      </button>
+
+      <button type="button" id="navTabHarga" class="bottom-tab-btn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+        </svg>
+        <span>Master harga</span>
+      </button>
+
+      <button type="button" id="navTabSimulasi" class="bottom-tab-btn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        <span>Simulasi</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Notifikasi dengan Tombol Urungkan (Undo) -->
+  <div id="toastWrapper" class="toast-wrap hidden" aria-live="polite">
+    <div id="toastCard" class="toast-card">
+      <span id="toastMessage">Notifikasi</span>
+      <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+        <button type="button" id="btnToastUndo" class="toast-undo hidden">Urungkan</button>
+        <button type="button" id="btnToastDismiss" class="icon-btn" style="width: 25px; height: 25px; background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.25); color: #ffffff;" title="Tutup" aria-label="Tutup">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. GLOBAL ERROR STRIP
+      // =====================================================================
+      const errorStrip = document.getElementById('globalErrorStrip');
+      const errorMsg = document.getElementById('globalErrorMsg');
+      const btnCloseErrorStrip = document.getElementById('btnCloseErrorStrip');
+
+      function showRuntimeError(msg) {
+        if (!errorStrip || !errorMsg) return;
+        errorMsg.textContent = `Kendala aplikasi: ${msg}`;
+        errorStrip.classList.remove('hidden');
+      }
+
+      if (btnCloseErrorStrip) {
+        btnCloseErrorStrip.addEventListener('click', () => errorStrip.classList.add('hidden'));
+      }
+
+      window.addEventListener('error', (ev) => {
+        if (ev && ev.message) showRuntimeError(ev.message);
+      });
+
+      window.addEventListener('unhandledrejection', (ev) => {
+        const m = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : 'Proses gagal';
+        showRuntimeError(m);
+      });
+
+      // =====================================================================
+      // 2. DATA MASTER SURVEI 28-11-2026 & KOPI BLEND SIAP PAKAI (1 PORSI)
+      // =====================================================================
+      const BLEND_MASTER_ID = 'm-kopi-blend-siap';
+
+      const SURVEY_MASTER_2026 = [
+        { id: BLEND_MASTER_ID, name: 'Kopi Blend Siap Pakai (1 Porsi)', buyPrice: 1149, packQty: 1, unit: 'porsi', isBlendAuto: true },
+        { id: 'm-surya-super', name: 'Mts Surya Super (2 gr/bks)', buyPrice: 12700, packQty: 10, unit: 'bungkus' },
+        { id: 'm-nescafe-classic', name: 'Nescafe Classic', buyPrice: 50350, packQty: 90, unit: 'gr' },
+        { id: 'm-nescafe-roast', name: 'Nescafe Roast', buyPrice: 14500, packQty: 10, unit: 'sachet' },
+        { id: 'm-crema-grosir', name: 'Crema / Creami Grosir 1 kg', buyPrice: 50000, packQty: 1000, unit: 'gr' },
+        { id: 'm-crema-eceran', name: 'Crema / Creami Eceran Uji Coba', buyPrice: 15600, packQty: 100, unit: 'gr' },
+        { id: 'm-aren-golden', name: 'Aren Golden', buyPrice: 26000, packQty: 500, unit: 'gr' },
+        { id: 'm-susu-ultra', name: 'Susu Ultra UHT', buyPrice: 24200, packQty: 1000, unit: 'ml' },
+        { id: 'm-kental-carnation', name: 'Kental Carnation SKM', buyPrice: 15800, packQty: 488, unit: 'gr' },
+        { id: 'm-sirup-moka', name: 'Sirup Moka', buyPrice: 25900, packQty: 425, unit: 'ml' },
+        { id: 'm-kemasan-es', name: 'Kemasan, Es Batu & Utilitas Dapur', buyPrice: 1750, packQty: 1, unit: 'set' },
+      ];
+
+      const MONTHLY_SCENARIOS = {
+        A: [
+          { days: 5, cups: 15 },
+          { days: 12, cups: 25 },
+          { days: 6, cups: 40 },
+          { days: 2, cups: 60 },
+        ],
+        B: [
+          { days: 3, cups: 15 },
+          { days: 7, cups: 30 },
+          { days: 10, cups: 50 },
+          { days: 5, cups: 70 },
+        ],
+        C: [
+          { days: 2, cups: 20 },
+          { days: 8, cups: 45 },
+          { days: 10, cups: 65 },
+          { days: 5, cups: 85 },
+        ],
+      };
+
+      function createDefaultBlendConfig() {
+        return {
+          name: 'Kopi Blend Siap Pakai (1 Porsi)',
+          yieldPortions: 5,
+          rows: [
+            { id: 'br-1', materialId: 'm-surya-super', qty: 1 },
+            { id: 'br-2', materialId: 'm-nescafe-classic', qty: 8 },
+          ],
+        };
+      }
+
+      function createSeedTrials() {
+        return [
+          {
+            id: 'trial-signature-grosir-1cup',
+            name: 'Signature Kopi Susu Gula Aren (Creami Grosir 1 kg)',
+            category: 'Kopi',
+            sellingPrice: 10000,
+            score: 5,
+            notes: 'Takaran murni 1 cup: 1 porsi Kopi Blend Siap Pakai (Rp1.149) + 20 gr Creami grosir 1 kg (Rp1.000) + 20 gr Aren Golden (Rp1.040) + 80 ml Susu Ultra (Rp1.936) + 1 set kemasan & es (Rp1.750) = Total HPP Rp6.875/cup.',
+            photoDataUrl: '',
+            createdAt: '2026-11-28T15:00:00.000Z',
+            ingredients: [
+              { id: 'ig-1', materialId: BLEND_MASTER_ID, qty: 1 },
+              { id: 'ig-2', materialId: 'm-crema-grosir', qty: 20 },
+              { id: 'ig-3', materialId: 'm-aren-golden', qty: 20 },
+              { id: 'ig-4', materialId: 'm-susu-ultra', qty: 80 },
+              { id: 'ig-5', materialId: 'm-kemasan-es', qty: 1 },
+            ],
+          },
+          {
+            id: 'trial-signature-eceran-1cup',
+            name: 'Signature Kopi Susu Gula Aren (Creami Eceran Uji Coba)',
+            category: 'Kopi',
+            sellingPrice: 10000,
+            score: 5,
+            notes: 'Takaran 1 cup sama persis, memakai Creami Eceran Uji Coba 20 gr (Rp3.120). Total HPP Rp8.995/cup (lebih tinggi Rp2.120/cup dibanding grosir 1 kg).',
+            photoDataUrl: '',
+            createdAt: '2026-11-28T14:20:00.000Z',
+            ingredients: [
+              { id: 'ig-11', materialId: BLEND_MASTER_ID, qty: 1 },
+              { id: 'ig-12', materialId: 'm-crema-eceran', qty: 20 },
+              { id: 'ig-13', materialId: 'm-aren-golden', qty: 20 },
+              { id: 'ig-14', materialId: 'm-susu-ultra', qty: 80 },
+              { id: 'ig-15', materialId: 'm-kemasan-es', qty: 1 },
+            ],
+          },
+        ];
+      }
+
+      // =====================================================================
+      // 3. PENYIMPANAN LOKAL: INDEXEDDB + FALLBACK LOCALSTORAGE
+      // =====================================================================
+      const DB_NAME = 'PutraDrinkMobileV3DB';
+      const DB_VERSION = 1;
+      const STORE_TRIALS = 'recipe_trials';
+      const LS_MASTER_KEY = 'pd_mob_v3_master';
+      const LS_BLEND_KEY = 'pd_mob_v3_blend';
+      const LS_TRIALS_KEY = 'pd_mob_v3_trials';
+      const LS_SIM_KEY = 'pd_mob_v3_sim';
+
+      let idbAvailable = false;
+
+      function openIndexedDb() {
+        return new Promise((resolve) => {
+          try {
+            if (!('indexedDB' in window) || !window.indexedDB) return resolve(null);
+            const req = window.indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = (ev) => {
+              const db = ev.target.result;
+              if (!db.objectStoreNames.contains(STORE_TRIALS)) {
+                db.createObjectStore(STORE_TRIALS, { keyPath: 'id' });
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      function readLs(key) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function writeLs(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function idbPutTrial(db, trial) {
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_TRIALS, 'readwrite');
+            const st = tx.objectStore(STORE_TRIALS);
+            const r = st.put(trial);
+            r.onsuccess = () => resolve(true);
+            r.onerror = () => resolve(false);
+          } catch (_) {
+            resolve(false);
+          }
+        });
+      }
+
+      function idbDeleteTrial(db, id) {
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_TRIALS, 'readwrite');
+            const st = tx.objectStore(STORE_TRIALS);
+            const r = st.delete(id);
+            r.onsuccess = () => resolve(true);
+            r.onerror = () => resolve(false);
+          } catch (_) {
+            resolve(false);
+          }
+        });
+      }
+
+      async function loadStoredTrials() {
+        if (idbAvailable) {
+          const db = await openIndexedDb();
+          if (db) {
+            const list = await new Promise((resolve) => {
+              try {
+                const tx = db.transaction(STORE_TRIALS, 'readonly');
+                const st = tx.objectStore(STORE_TRIALS);
+                const req = st.getAll();
+                req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : null);
+                req.onerror = () => resolve(null);
+              } catch (_) {
+                resolve(null);
+              }
+            });
+
+            if (Array.isArray(list)) {
+              if (list.length === 0) {
+                const fromLs = readLs(LS_TRIALS_KEY);
+                if (Array.isArray(fromLs) && fromLs.length > 0) {
+                  for (const item of fromLs) await idbPutTrial(db, item);
+                  return fromLs;
+                }
+                const seeded = createSeedTrials();
+                for (const item of seeded) await idbPutTrial(db, item);
+                writeLs(LS_TRIALS_KEY, seeded);
+                return seeded;
+              }
+              writeLs(LS_TRIALS_KEY, list);
+              return list;
+            }
+          }
+        }
+
+        const fallback = readLs(LS_TRIALS_KEY);
+        if (Array.isArray(fallback) && fallback.length > 0) return fallback;
+        const seeded = createSeedTrials();
+        writeLs(LS_TRIALS_KEY, seeded);
+        return seeded;
+      }
+
+      async function saveTrialToStorage(trial, list) {
+        const next = list.filter((x) => x.id !== trial.id);
+        next.unshift(trial);
+        writeLs(LS_TRIALS_KEY, next);
+        if (idbAvailable) {
+          const db = await openIndexedDb();
+          if (db) await idbPutTrial(db, trial);
+        }
+        return next;
+      }
+
+      async function deleteTrialFromStorage(id, list) {
+        const next = list.filter((x) => x.id !== id);
+        writeLs(LS_TRIALS_KEY, next);
+        if (idbAvailable) {
+          const db = await openIndexedDb();
+          if (db) await idbDeleteTrial(db, id);
+        }
+        return next;
+      }
+
+      // =====================================================================
+      // 4. STATE APLIKASI & REFERENSI DOM
+      // =====================================================================
+      const state = {
+        activeTab: 'lab', // 'lab' | 'racik' | 'galeri' | 'harga' | 'simulasi'
+        masterPrices: [],
+        blendConfig: createDefaultBlendConfig(),
+        trials: [],
+        editingMasterId: null,
+        masterSearch: '',
+
+        editingTrialId: null,
+        formRows: [],
+        formPhotoDataUrl: '',
+        compareIds: [],
+
+        sim: {
+          sellPrice: 10000,
+          hppPerCup: 6875,
+          fixedStaff: 80000,
+          minBonusCup: 25,
+          bonusRate: 500,
+          modalAwal: 6500000,
+          dailyCups: 35,
+          scenario: 'B',
+        },
+      };
+
+      const el = {
+        // Top Navbar Dinamis
+        dynamicTopNavbar: document.getElementById('dynamicTopNavbar'),
+        topNavTitle: document.getElementById('topNavTitle'),
+        topNavBadge: document.getElementById('topNavBadge'),
+        topNavSubtitle: document.getElementById('topNavSubtitle'),
+        topNavActionsLab: document.getElementById('topNavActionsLab'),
+        topNavActionsRacik: document.getElementById('topNavActionsRacik'),
+        topNavActionsGaleri: document.getElementById('topNavActionsGaleri'),
+        topNavActionsHarga: document.getElementById('topNavActionsHarga'),
+        topNavActionsSimulasi: document.getElementById('topNavActionsSimulasi'),
+        topNavSearchWrap: document.getElementById('topNavSearchWrap'),
+        masterSearchInput: document.getElementById('masterSearchInput'),
+        globalImportJsonInput: document.getElementById('globalImportJsonInput'),
+
+        // Tombol Top Navbar
+        btnNavGoRacikKopi: document.getElementById('btnNavGoRacikKopi'),
+        btnNavSyncBlendTop: document.getElementById('btnNavSyncBlendTop'),
+        btnNavExportJson: document.getElementById('btnNavExportJson'),
+        btnNavAddBahan: document.getElementById('btnNavAddBahan'),
+        btnNavResetSim: document.getElementById('btnNavResetSim'),
+
+        // 5 Sections & Bottom Tabs
+        sections: {
+          lab: document.getElementById('sectionLab'),
+          racik: document.getElementById('sectionRacik'),
+          galeri: document.getElementById('sectionGaleri'),
+          harga: document.getElementById('sectionHarga'),
+          simulasi: document.getElementById('sectionSimulasi'),
+        },
+        tabs: {
+          lab: document.getElementById('navTabLab'),
+          racik: document.getElementById('navTabRacik'),
+          galeri: document.getElementById('navTabGaleri'),
+          harga: document.getElementById('navTabHarga'),
+          simulasi: document.getElementById('navTabSimulasi'),
+        },
+
+        // Section 1: Lab Resep (1 Cup)
+        labCoffeeInfoLine: document.getElementById('labCoffeeInfoLine'),
+        btnNewBlankRecipe: document.getElementById('btnNewBlankRecipe'),
+        btnLoadPresetGrosir: document.getElementById('btnLoadPresetGrosir'),
+        btnLoadPresetEceran: document.getElementById('btnLoadPresetEceran'),
+        labHppPerCup: document.getElementById('labHppPerCup'),
+        labHppDetailSub: document.getElementById('labHppDetailSub'),
+        labGrossPerCup: document.getElementById('labGrossPerCup'),
+        labMarginSub: document.getElementById('labMarginSub'),
+        labCoffeePerCup: document.getElementById('labCoffeePerCup'),
+        labNet35Cup: document.getElementById('labNet35Cup'),
+        labFormHeading: document.getElementById('labFormHeading'),
+        labFormStatusSub: document.getElementById('labFormStatusSub'),
+        btnAddRecipeRow: document.getElementById('btnAddRecipeRow'),
+        recipeNameInput: document.getElementById('recipeNameInput'),
+        recipeCategorySelect: document.getElementById('recipeCategorySelect'),
+        recipeSellPriceInput: document.getElementById('recipeSellPriceInput'),
+        recipeScoreSelect: document.getElementById('recipeScoreSelect'),
+        recipeRowsContainer: document.getElementById('recipeRowsContainer'),
+        recipePhotoInput: document.getElementById('recipePhotoInput'),
+        recipePhotoPreviewBox: document.getElementById('recipePhotoPreviewBox'),
+        recipePhotoPreviewImg: document.getElementById('recipePhotoPreviewImg'),
+        btnRemoveRecipePhoto: document.getElementById('btnRemoveRecipePhoto'),
+        recipeNotesInput: document.getElementById('recipeNotesInput'),
+        btnSaveRecipeTrial: document.getElementById('btnSaveRecipeTrial'),
+        btnSaveRecipeLabel: document.getElementById('btnSaveRecipeLabel'),
+
+        // Section 2: Racik Kopi Blend
+        blendTotalBatchVal: document.getElementById('blendTotalBatchVal'),
+        blendTotalWeightSub: document.getElementById('blendTotalWeightSub'),
+        blendPerPortionVal: document.getElementById('blendPerPortionVal'),
+        blendPerPortionSub: document.getElementById('blendPerPortionSub'),
+        btnSyncBlendToMaster: document.getElementById('btnSyncBlendToMaster'),
+        btnSyncBlendLabel: document.getElementById('btnSyncBlendLabel'),
+        btnResetDefaultBlend: document.getElementById('btnResetDefaultBlend'),
+        btnAddBlendRow: document.getElementById('btnAddBlendRow'),
+        blendNameInput: document.getElementById('blendNameInput'),
+        blendYieldPortionsInput: document.getElementById('blendYieldPortionsInput'),
+        blendRowsContainer: document.getElementById('blendRowsContainer'),
+        packNescafeGrInput: document.getElementById('packNescafeGrInput'),
+        packDosePerCupInput: document.getElementById('packDosePerCupInput'),
+        packWeightSuryaVal: document.getElementById('packWeightSuryaVal'),
+        packWeightCostSub: document.getElementById('packWeightCostSub'),
+        packPriceSuryaVal: document.getElementById('packPriceSuryaVal'),
+        packPriceCostSub: document.getElementById('packPriceCostSub'),
+        packTotalCupsVal: document.getElementById('packTotalCupsVal'),
+        packTotalCupsSub: document.getElementById('packTotalCupsSub'),
+
+        // Section 3: Galeri & Bandingkan
+        sideBySideCard: document.getElementById('sideBySideCard'),
+        sideBySideThead: document.getElementById('sideBySideThead'),
+        sideBySideTbody: document.getElementById('sideBySideTbody'),
+        btnResetComparePick: document.getElementById('btnResetComparePick'),
+        compareSelectedBadge: document.getElementById('compareSelectedBadge'),
+        galeriCardsGrid: document.getElementById('galeriCardsGrid'),
+        galeriEmptyState: document.getElementById('galeriEmptyState'),
+
+        // Section 4: Master Harga
+        btnResetSurveyMaster: document.getElementById('btnResetSurveyMaster'),
+        formNewMasterItem: document.getElementById('formNewMasterItem'),
+        newMasterName: document.getElementById('newMasterName'),
+        newMasterBuyPrice: document.getElementById('newMasterBuyPrice'),
+        newMasterPackQty: document.getElementById('newMasterPackQty'),
+        newMasterUnit: document.getElementById('newMasterUnit'),
+        masterTableBody: document.getElementById('masterTableBody'),
+
+        // Section 5: Simulasi & SOP
+        btnPullHppFromLab: document.getElementById('btnPullHppFromLab'),
+        simSellInput: document.getElementById('simSellInput'),
+        simHppInput: document.getElementById('simHppInput'),
+        simFixedStaffInput: document.getElementById('simFixedStaffInput'),
+        simMinBonusCupInput: document.getElementById('simMinBonusCupInput'),
+        simBonusRateInput: document.getElementById('simBonusRateInput'),
+        simModalInput: document.getElementById('simModalInput'),
+        simBonusStatusBadge: document.getElementById('simBonusStatusBadge'),
+        simCupSlider: document.getElementById('simCupSlider'),
+        simCupInput: document.getElementById('simCupInput'),
+        simPos1Hpp: document.getElementById('simPos1Hpp'),
+        simPos1Sub: document.getElementById('simPos1Sub'),
+        simPos2Staff: document.getElementById('simPos2Staff'),
+        simPos2Sub: document.getElementById('simPos2Sub'),
+        simPos3Tile: document.getElementById('simPos3Tile'),
+        simPos3Net: document.getElementById('simPos3Net'),
+        simPos3OmzetSub: document.getElementById('simPos3OmzetSub'),
+        btnMonthScenA: document.getElementById('btnMonthScenA'),
+        btnMonthScenB: document.getElementById('btnMonthScenB'),
+        btnMonthScenC: document.getElementById('btnMonthScenC'),
+        simMonthOmzetVal: document.getElementById('simMonthOmzetVal'),
+        simMonthCupsSub: document.getElementById('simMonthCupsSub'),
+        simMonthStaffVal: document.getElementById('simMonthStaffVal'),
+        simMonthStaffSub: document.getElementById('simMonthStaffSub'),
+        simMonthNetTile: document.getElementById('simMonthNetTile'),
+        simMonthNetVal: document.getElementById('simMonthNetVal'),
+        simPaybackVal: document.getElementById('simPaybackVal'),
+        simPaybackSub: document.getElementById('simPaybackSub'),
+        storageEngineLabel: document.getElementById('storageEngineLabel'),
+        btnSimExportJson: document.getElementById('btnSimExportJson'),
+
+        // Toast
+        toastWrapper: document.getElementById('toastWrapper'),
+        toastCard: document.getElementById('toastCard'),
+        toastMessage: document.getElementById('toastMessage'),
+        btnToastUndo: document.getElementById('btnToastUndo'),
+        btnToastDismiss: document.getElementById('btnToastDismiss'),
+      };
+
+      // =====================================================================
+      // 5. UTILITAS FORMAT & TOAST UNDO
+      // =====================================================================
+      function escHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatRp(val, decimals = 0) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return 'Rp0';
+        const sign = n < 0 ? '-' : '';
+        const abs = Math.abs(n);
+        const fixed = decimals > 0 ? abs.toFixed(decimals) : String(Math.round(abs));
+        const parts = fixed.split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return `${sign}Rp${parts.join(',')}`;
+      }
+
+      function formatRpSigned(val) {
+        const n = Math.round(Number(val) || 0);
+        return n > 0 ? `+${formatRp(n)}` : formatRp(n);
+      }
+
+      let toastTimeout = null;
+      let activeUndoFn = null;
+
+      function showToast(msg, type = 'default', undoFn = null) {
+        el.toastMessage.textContent = msg;
+        activeUndoFn = typeof undoFn === 'function' ? undoFn : null;
+        if (activeUndoFn) el.btnToastUndo.classList.remove('hidden');
+        else el.btnToastUndo.classList.add('hidden');
+
+        el.toastCard.className = 'toast-card';
+        if (type === 'ok') el.toastCard.classList.add('toast-card-ok');
+        if (type === 'err') el.toastCard.classList.add('toast-card-err');
+
+        el.toastWrapper.classList.remove('hidden');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          activeUndoFn = null;
+          el.toastWrapper.classList.add('hidden');
+        }, activeUndoFn ? 5000 : 3200);
+      }
+
+      el.btnToastUndo.addEventListener('click', async () => {
+        const fn = activeUndoFn;
+        activeUndoFn = null;
+        el.toastWrapper.classList.add('hidden');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        if (fn) await fn();
+      });
+
+      el.btnToastDismiss.addEventListener('click', () => {
+        activeUndoFn = null;
+        el.toastWrapper.classList.add('hidden');
+      });
+
+      // =====================================================================
+      // 6. PERGANTIAN SECTION & TOP NAVBAR DINAMIS
+      // =====================================================================
+      function updateDynamicTopNavbar(tabKey) {
+        el.topNavActionsLab.classList.add('hidden');
+        el.topNavActionsRacik.classList.add('hidden');
+        el.topNavActionsGaleri.classList.add('hidden');
+        el.topNavActionsHarga.classList.add('hidden');
+        el.topNavActionsSimulasi.classList.add('hidden');
+        el.topNavSearchWrap.classList.add('hidden');
+
+        el.dynamicTopNavbar.className = 'section-top-navbar';
+
+        const blendMat = state.masterPrices.find((m) => m.id === BLEND_MASTER_ID);
+        const blendPrice = getUnitCost(blendMat) || 1149;
+
+        if (tabKey === 'lab') {
+          el.dynamicTopNavbar.classList.add('nav-theme-lab');
+          el.topNavTitle.textContent = 'Lab resep (per 1 cup)';
+          el.topNavBadge.textContent = `Kopi ${formatRp(blendPrice)}/porsi`;
+          el.topNavSubtitle.textContent = 'Semua bahan murni takaran 1 cup · Tanpa pembagi batch yang membingungkan';
+          el.topNavActionsLab.classList.remove('hidden');
+        } else if (tabKey === 'racik') {
+          el.dynamicTopNavbar.classList.add('nav-theme-racik');
+          el.topNavTitle.textContent = 'Racik biang kopi';
+          el.topNavBadge.textContent = `Jadi ${formatRp(blendPrice)}/porsi`;
+          el.topNavSubtitle.textContent = 'Hitung racikan kopi terpisah, lalu simpan otomatis sebagai harga 1 porsi';
+          el.topNavActionsRacik.classList.remove('hidden');
+        } else if (tabKey === 'galeri') {
+          el.dynamicTopNavbar.classList.add('nav-theme-galeri');
+          el.topNavTitle.textContent = 'Galeri & bandingkan';
+          el.topNavBadge.textContent = `${state.trials.length} Resep`;
+          el.topNavSubtitle.textContent = 'Foto hasil seduh, skor rasa & perbandingan 2 resep berdampingan';
+          el.topNavActionsGaleri.classList.remove('hidden');
+        } else if (tabKey === 'harga') {
+          el.dynamicTopNavbar.classList.add('nav-theme-harga');
+          el.topNavTitle.textContent = 'Master harga bahan';
+          el.topNavBadge.textContent = 'Survei 28-11-2026';
+          el.topNavSubtitle.textContent = 'Harga satuan Pangkalan Bun & Kopi Blend Siap Pakai';
+          el.topNavActionsHarga.classList.remove('hidden');
+          el.topNavSearchWrap.classList.remove('hidden');
+        } else if (tabKey === 'simulasi') {
+          el.dynamicTopNavbar.classList.add('nav-theme-simulasi');
+          el.topNavTitle.textContent = 'Simulasi & SOP';
+          el.topNavBadge.textContent = 'Pangkalan Bun';
+          el.topNavSubtitle.textContent = 'Harian 15–75 cup, 3 pos kas, proyeksi bulanan & balik modal';
+          el.topNavActionsSimulasi.classList.remove('hidden');
+        }
+      }
+
+      function switchTab(tabKey) {
+        const valid = ['lab', 'racik', 'galeri', 'harga', 'simulasi'];
+        const target = valid.includes(tabKey) ? tabKey : 'lab';
+        state.activeTab = target;
+
+        valid.forEach((k) => {
+          const sec = el.sections[k];
+          const tab = el.tabs[k];
+          if (sec) {
+            if (k === target) sec.classList.remove('hidden');
+            else sec.classList.add('hidden');
+          }
+          if (tab) {
+            if (k === target) {
+              tab.classList.add('is-active');
+              tab.setAttribute('aria-current', 'page');
+            } else {
+              tab.classList.remove('is-active');
+              tab.removeAttribute('aria-current');
+            }
+          }
+        });
+
+        updateDynamicTopNavbar(target);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =====================================================================
+      // 7. PERHITUNGAN BIAYA BAHAN, RACIK KOPI & RESEP 1 CUP
+      // =====================================================================
+      function getUnitCost(mat) {
+        if (!mat) return 0;
+        const buy = Math.max(0, Number(mat.buyPrice) || 0);
+        const pack = Number(mat.packQty) || 0;
+        return pack > 0 ? buy / pack : 0;
+      }
+
+      function findMatByIdOrKeyword(id, kw) {
+        const byId = state.masterPrices.find((m) => m.id === id);
+        if (byId) return byId;
+        if (kw) {
+          const byKw = state.masterPrices.find((m) => (m.name || '').toLowerCase().includes(kw));
+          if (byKw) return byKw;
+        }
+        return state.masterPrices[0] || null;
+      }
+
+      function computeBlendEconomics() {
+        const cfg = state.blendConfig;
+        const portions = Math.max(1, Math.round(Number(cfg.yieldPortions) || 1));
+        let totalBatchCost = 0;
+        let totalWeightGr = 0;
+
+        const breakdown = (cfg.rows || []).map((r) => {
+          const mat = state.masterPrices.find((m) => m.id === r.materialId) || state.masterPrices[0];
+          const unitCost = getUnitCost(mat);
+          const qty = Math.max(0, Number(r.qty) || 0);
+          const lineCost = qty * unitCost;
+          totalBatchCost += lineCost;
+
+          const u = ((mat && mat.unit) || '').toLowerCase();
+          if (u === 'gr') totalWeightGr += qty;
+          else if (u === 'bungkus' || u === 'sachet') totalWeightGr += qty * 2;
+
+          return { mat, qty, unitCost, lineCost };
+        });
+
+        const perPortionCost = totalBatchCost / portions;
+        const perPortionGr = totalWeightGr / portions;
+
+        return {
+          name: (cfg.name || '').trim() || 'Kopi Blend Siap Pakai (1 Porsi)',
+          portions,
+          totalBatchCost,
+          totalWeightGr,
+          perPortionCost,
+          perPortionGr,
+          breakdown,
+        };
+      }
+
+      function syncBlendPriceToMaster(showNotification = true) {
+        const eco = computeBlendEconomics();
+        const roundedPerPortion = Math.round(eco.perPortionCost);
+
+        const idx = state.masterPrices.findIndex((m) => m.id === BLEND_MASTER_ID);
+        const updatedMat = {
+          id: BLEND_MASTER_ID,
+          name: eco.name,
+          buyPrice: roundedPerPortion,
+          packQty: 1,
+          unit: 'porsi',
+          isBlendAuto: true,
+        };
+
+        if (idx >= 0) state.masterPrices[idx] = updatedMat;
+        else state.masterPrices.unshift(updatedMat);
+
+        writeLs(LS_MASTER_KEY, state.masterPrices);
+        writeLs(LS_BLEND_KEY, state.blendConfig);
+
+        renderMasterHargaTable();
+        renderLabIngredientRows();
+        updateLabSummary();
+        renderGaleriAndComparison();
+        updateDynamicTopNavbar(state.activeTab);
+
+        if (showNotification) {
+          showToast(`"${eco.name}" (${formatRp(roundedPerPortion)}/porsi) tersimpan ke Master Harga & Lab Resep.`, 'ok');
+        }
+      }
+
+      function computeSingleCupRecipe(rows, sellPrice) {
+        const price = Math.max(0, Number(sellPrice) || 0);
+        let hppPerCup = 0;
+        let coffeePerCup = 0;
+
+        const breakdown = (rows || []).map((row) => {
+          const mat = state.masterPrices.find((m) => m.id === row.materialId) || state.masterPrices[0];
+          const unitCost = getUnitCost(mat);
+          const qty = Math.max(0, Number(row.qty) || 0);
+          const lineCost = qty * unitCost;
+          hppPerCup += lineCost;
+
+          const lowName = ((mat && mat.name) || '').toLowerCase();
+          if (mat && (mat.id === BLEND_MASTER_ID || lowName.includes('kopi') || lowName.includes('surya') || lowName.includes('nescafe'))) {
+            coffeePerCup += lineCost;
+          }
+
+          return { mat, qty, unitCost, lineCost };
+        });
+
+        const grossPerCup = price - hppPerCup;
+        const marginPct = price > 0 ? (grossPerCup / price) * 100 : 0;
+        const net35 = 35 * price - 35 * hppPerCup - 97500;
+
+        return {
+          price,
+          hppPerCup,
+          coffeePerCup,
+          grossPerCup,
+          marginPct,
+          net35,
+          breakdown,
+        };
+      }
+
+      // =====================================================================
+      // 8. RENDER TAB 2: RACIK KOPI BLEND (TERPISAH)
+      // =====================================================================
+      function renderRacikKopiSection() {
+        const cfg = state.blendConfig;
+        el.blendNameInput.value = cfg.name || 'Kopi Blend Siap Pakai (1 Porsi)';
+        el.blendYieldPortionsInput.value = String(Math.max(1, Number(cfg.yieldPortions) || 5));
+
+        el.blendRowsContainer.innerHTML = '';
+        if (!cfg.rows || !cfg.rows.length) {
+          cfg.rows = [{ id: `br-${Date.now()}`, materialId: 'm-surya-super', qty: 1 }];
+        }
+
+        // Pilihan bahan kopi (prioritaskan bahan kopi di atas, tapi tetap bisa pilih semua master selain kopi blend sendiri)
+        const selectableMaterials = state.masterPrices.filter((m) => m.id !== BLEND_MASTER_ID);
+
+        cfg.rows.forEach((row, idx) => {
+          const card = document.createElement('div');
+          card.className = 'ing-card';
+
+          const grid = document.createElement('div');
+          grid.className = 'ing-grid';
+
+          const selWrap = document.createElement('div');
+          selWrap.className = 'ing-select-cell';
+          const sel = document.createElement('select');
+          sel.className = 'select-control';
+          selectableMaterials.forEach((m) => {
+            const opt = document.createElement('option');
+            opt.value = m.id;
+            opt.textContent = `${m.name} (${formatRp(getUnitCost(m), 2)}/${m.unit})`;
+            if (m.id === row.materialId) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          sel.addEventListener('change', (e) => {
+            state.blendConfig.rows[idx].materialId = e.target.value;
+            writeLs(LS_BLEND_KEY, state.blendConfig);
+            renderRacikKopiSection();
+          });
+          selWrap.appendChild(sel);
+
+          const qtyInp = document.createElement('input');
+          qtyInp.type = 'number';
+          qtyInp.className = 'input-control';
+          qtyInp.min = '0';
+          qtyInp.step = 'any';
+          qtyInp.value = row.qty;
+          qtyInp.addEventListener('input', (e) => {
+            state.blendConfig.rows[idx].qty = Math.max(0, Number(e.target.value) || 0);
+            writeLs(LS_BLEND_KEY, state.blendConfig);
+            refreshBlendRowSub();
+            updateBlendSummaryCards();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'icon-btn icon-btn-delete';
+          delBtn.title = 'Hapus bahan kopi';
+          delBtn.setAttribute('aria-label', 'Hapus bahan kopi');
+          delBtn.innerHTML = `
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          `;
+          delBtn.addEventListener('click', () => {
+            if (state.blendConfig.rows.length <= 1) {
+              showToast('Minimal harus ada 1 bahan kopi dalam racikan.', 'err');
+              return;
+            }
+            const removed = { ...state.blendConfig.rows[idx] };
+            const pos = idx;
+            state.blendConfig.rows.splice(idx, 1);
+            writeLs(LS_BLEND_KEY, state.blendConfig);
+            renderRacikKopiSection();
+            showToast('Bahan kopi dihapus dari racikan.', 'default', () => {
+              state.blendConfig.rows.splice(pos, 0, removed);
+              writeLs(LS_BLEND_KEY, state.blendConfig);
+              renderRacikKopiSection();
+            });
+          });
+
+          grid.appendChild(selWrap);
+          grid.appendChild(qtyInp);
+          grid.appendChild(delBtn);
+
+          const subRow = document.createElement('div');
+          subRow.style.display = 'flex';
+          subRow.style.justifyContent = 'space-between';
+          subRow.style.fontSize = '0.72rem';
+          subRow.style.color = 'var(--text-muted)';
+
+          const leftSpan = document.createElement('span');
+          const rightStrong = document.createElement('strong');
+          rightStrong.style.color = 'var(--text-main)';
+
+          function refreshBlendRowSub() {
+            const mat = selectableMaterials.find((m) => m.id === state.blendConfig.rows[idx].materialId) || selectableMaterials[0];
+            const uCost = getUnitCost(mat);
+            const q = Math.max(0, Number(state.blendConfig.rows[idx].qty) || 0);
+            const u = (mat && mat.unit) || 'sat';
+            leftSpan.textContent = `${q} ${u} × ${formatRp(uCost, 2)}`;
+            rightStrong.textContent = formatRp(q * uCost);
+          }
+          refreshBlendRowSub();
+
+          subRow.appendChild(leftSpan);
+          subRow.appendChild(rightStrong);
+          card.appendChild(grid);
+          card.appendChild(subRow);
+          el.blendRowsContainer.appendChild(card);
+        });
+
+        updateBlendSummaryCards();
+        renderPackCalculator();
+      }
+
+      function updateBlendSummaryCards() {
+        const eco = computeBlendEconomics();
+        el.blendTotalBatchVal.textContent = formatRp(eco.totalBatchCost);
+        el.blendTotalWeightSub.textContent = `Total bubuk: ${eco.totalWeightGr.toFixed(1).replace('.', ',')} gr`;
+        el.blendPerPortionVal.textContent = `${formatRp(eco.perPortionCost)} / porsi`;
+        el.blendPerPortionSub.textContent = `${formatRp(eco.totalBatchCost)} ÷ ${eco.portions} porsi (±${eco.perPortionGr.toFixed(1).replace('.', ',')} gr/cup)`;
+        el.btnSyncBlendLabel.textContent = `Simpan ke Master Harga sebagai Kopi Blend (${formatRp(eco.perPortionCost)}/porsi)`;
+      }
+
+      function renderPackCalculator() {
+        const suryaMat = findMatByIdOrKeyword('m-surya-super', 'surya');
+        const nescafeMat = findMatByIdOrKeyword('m-nescafe-classic', 'classic');
+        const suryaPrice = getUnitCost(suryaMat) || 1270;
+        const nescafeGrPrice = getUnitCost(nescafeMat) || 50350 / 90;
+
+        const packGr = Math.max(1, Number(el.packNescafeGrInput.value) || 90);
+        const doseCup = Math.max(0.5, Number(el.packDosePerCupInput.value) || 2);
+        const packNescafeCost = packGr * nescafeGrPrice;
+
+        // Rasio 1:4 Berat -> 1 bagian Surya = packGr / 4 gram -> dibagi 2 gr per sachet
+        const suryaNeedGr = packGr / 4;
+        const suryaNeedSachetWeight = suryaNeedGr / 2;
+        const suryaCostWeight = suryaNeedSachetWeight * suryaPrice;
+        const totalPackCostWeight = packNescafeCost + suryaCostWeight;
+
+        // Rasio 1:4 Harga -> 1/4 dari harga 1 kemasan Nescafe
+        const targetSuryaBudget = packNescafeCost / 4;
+        const suryaNeedSachetPrice = suryaPrice > 0 ? targetSuryaBudget / suryaPrice : 0;
+        const suryaRounded = Math.round(suryaNeedSachetPrice);
+        const totalPackCostPrice = packNescafeCost + suryaRounded * suryaPrice;
+
+        const totalBlendGr = packGr + suryaNeedGr;
+        const estCups = totalBlendGr / doseCup;
+        const estCostPerCup = estCups > 0 ? totalPackCostWeight / estCups : 0;
+
+        el.packWeightSuryaVal.textContent = `${suryaNeedSachetWeight.toFixed(2).replace('.', ',')} sachet (${suryaNeedGr.toFixed(1).replace('.', ',')} gr)`;
+        el.packWeightCostSub.textContent = `Surya ${formatRp(suryaCostWeight)} + Nescafe ${formatRp(packNescafeCost)} = ${formatRp(totalPackCostWeight)}`;
+
+        el.packPriceSuryaVal.textContent = `${suryaNeedSachetPrice.toFixed(2).replace('.', ',')} sachet (±${suryaRounded} bks)`;
+        el.packPriceCostSub.textContent = `${suryaRounded} bks Surya ${formatRp(suryaRounded * suryaPrice)} + Nescafe ${formatRp(packNescafeCost)} = ${formatRp(totalPackCostPrice)}`;
+
+        el.packTotalCupsVal.textContent = `${Math.round(estCups)} porsi (± ${formatRp(estCostPerCup)} / porsi)`;
+        el.packTotalCupsSub.textContent = `Total ${totalBlendGr.toFixed(1).replace('.', ',')} gr blend ÷ ${doseCup} gr/cup (setara ${(estCups / 5).toFixed(2).replace('.', ',')} batch @ 5 porsi)`;
+      }
+
+      // =====================================================================
+      // 9. RENDER TAB 1: FORM LAB RESEP (MURNI TAKARAN 1 CUP)
+      // =====================================================================
+      function createIngredientRowObj(materialId = '', qty = 1) {
+        return {
+          id: `row-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          materialId: materialId || (state.masterPrices[0] ? state.masterPrices[0].id : ''),
+          qty: Math.max(0, Number(qty) || 0),
+        };
+      }
+
+      function renderLabIngredientRows() {
+        el.recipeRowsContainer.innerHTML = '';
+        if (!state.formRows.length) {
+          state.formRows.push(createIngredientRowObj(BLEND_MASTER_ID, 1));
+        }
+
+        state.formRows.forEach((row, idx) => {
+          const card = document.createElement('div');
+          card.className = 'ing-card';
+
+          const grid = document.createElement('div');
+          grid.className = 'ing-grid';
+
+          const selWrap = document.createElement('div');
+          selWrap.className = 'ing-select-cell';
+          const sel = document.createElement('select');
+          sel.className = 'select-control';
+          state.masterPrices.forEach((m) => {
+            const opt = document.createElement('option');
+            opt.value = m.id;
+            opt.textContent = `${m.name} (${formatRp(getUnitCost(m), 2)}/${m.unit})`;
+            if (m.id === row.materialId) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          sel.addEventListener('change', (e) => {
+            state.formRows[idx].materialId = e.target.value;
+            renderLabIngredientRows();
+            updateLabSummary();
+          });
+          selWrap.appendChild(sel);
+
+          const qtyInp = document.createElement('input');
+          qtyInp.type = 'number';
+          qtyInp.className = 'input-control';
+          qtyInp.min = '0';
+          qtyInp.step = 'any';
+          qtyInp.value = row.qty;
+          qtyInp.title = 'Takaran per 1 cup';
+          qtyInp.addEventListener('input', (e) => {
+            state.formRows[idx].qty = Math.max(0, Number(e.target.value) || 0);
+            refreshSubRow();
+            updateLabSummary();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'icon-btn icon-btn-delete';
+          delBtn.title = 'Hapus bahan';
+          delBtn.setAttribute('aria-label', 'Hapus bahan');
+          delBtn.innerHTML = `
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          `;
+          delBtn.addEventListener('click', () => {
+            if (state.formRows.length <= 1) {
+              showToast('Minimal harus ada 1 bahan dalam resep.', 'err');
+              return;
+            }
+            const removed = { ...state.formRows[idx] };
+            const pos = idx;
+            state.formRows.splice(idx, 1);
+            renderLabIngredientRows();
+            updateLabSummary();
+            showToast('Baris bahan dihapus.', 'default', () => {
+              state.formRows.splice(pos, 0, removed);
+              renderLabIngredientRows();
+              updateLabSummary();
+            });
+          });
+
+          grid.appendChild(selWrap);
+          grid.appendChild(qtyInp);
+          grid.appendChild(delBtn);
+
+          const subRow = document.createElement('div');
+          subRow.style.display = 'flex';
+          subRow.style.justifyContent = 'space-between';
+          subRow.style.fontSize = '0.72rem';
+          subRow.style.color = 'var(--text-muted)';
+
+          const leftInfo = document.createElement('span');
+          const rightInfo = document.createElement('strong');
+          rightInfo.style.color = 'var(--text-main)';
+
+          function refreshSubRow() {
+            const econ = computeSingleCupRecipe([state.formRows[idx]], 0);
+            const item = econ.breakdown[0];
+            const u = (item.mat && item.mat.unit) || 'sat';
+            leftInfo.textContent = `${item.qty} ${u} × ${formatRp(item.unitCost, 2)} / cup`;
+            rightInfo.textContent = formatRp(item.lineCost);
+          }
+          refreshSubRow();
+
+          subRow.appendChild(leftInfo);
+          subRow.appendChild(rightInfo);
+
+          card.appendChild(grid);
+          card.appendChild(subRow);
+          el.recipeRowsContainer.appendChild(card);
+        });
+      }
+
+      function updateLabSummary() {
+        const sell = Math.max(0, Number(el.recipeSellPriceInput.value) || 0);
+        const econ = computeSingleCupRecipe(state.formRows, sell);
+        const blendMat = state.masterPrices.find((m) => m.id === BLEND_MASTER_ID);
+        const blendPrice = getUnitCost(blendMat) || 1149;
+
+        el.labCoffeeInfoLine.innerHTML = `Kopi Blend Siap Pakai saat ini: <strong>${formatRp(blendPrice)} / porsi</strong> (hasil racikan terpisah)`;
+        el.labHppPerCup.textContent = formatRp(econ.hppPerCup);
+        el.labHppDetailSub.textContent = `${econ.breakdown.length} komponen bahan & kemasan per gelas`;
+        el.labGrossPerCup.textContent = formatRpSigned(econ.grossPerCup);
+        el.labMarginSub.textContent = `Jual ${formatRp(econ.price)} · Margin ${econ.marginPct.toFixed(1).replace('.', ',')}%`;
+        el.labCoffeePerCup.textContent = formatRp(econ.coffeePerCup);
+        el.labNet35Cup.textContent = formatRpSigned(econ.net35);
+
+        if (state.activeTab === 'lab') {
+          el.topNavBadge.textContent = `HPP ${formatRp(econ.hppPerCup)}/cup`;
+        }
+      }
+
+      function syncPhotoPreview() {
+        if (state.formPhotoDataUrl) {
+          el.recipePhotoPreviewImg.src = state.formPhotoDataUrl;
+          el.recipePhotoPreviewBox.classList.remove('hidden');
+        } else {
+          el.recipePhotoPreviewImg.src = '';
+          el.recipePhotoPreviewBox.classList.add('hidden');
+        }
+      }
+
+      function compressImageFile(file) {
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onerror = () => resolve('');
+          reader.onload = (ev) => {
+            const rawUrl = String(ev.target.result || '');
+            if (!rawUrl) return resolve('');
+            try {
+              const img = new Image();
+              img.onload = () => {
+                try {
+                  const maxW = 800;
+                  let w = img.width || maxW;
+                  let h = img.height || 600;
+                  if (w > maxW) {
+                    h = Math.round((h * maxW) / w);
+                    w = maxW;
+                  }
+                  const canvas = document.createElement('canvas');
+                  canvas.width = Math.max(1, w);
+                  canvas.height = Math.max(1, h);
+                  const ctx = canvas.getContext('2d');
+                  if (!ctx) return resolve(rawUrl);
+                  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                  resolve(canvas.toDataURL('image/jpeg', 0.72) || rawUrl);
+                } catch (_) {
+                  resolve(rawUrl);
+                }
+              };
+              img.onerror = () => resolve(rawUrl);
+              img.src = rawUrl;
+            } catch (_) {
+              resolve(rawUrl);
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function loadSignaturePreset1Cup(mode = 'grosir') {
+        const isEceran = mode === 'eceran';
+        const cremaId = isEceran
+          ? findMatByIdOrKeyword('m-crema-eceran', 'eceran').id
+          : findMatByIdOrKeyword('m-crema-grosir', 'grosir').id;
+        const arenId = findMatByIdOrKeyword('m-aren-golden', 'aren').id;
+        const susuId = findMatByIdOrKeyword('m-susu-ultra', 'ultra').id;
+        const kemasanId = findMatByIdOrKeyword('m-kemasan-es', 'kemasan').id;
+
+        state.editingTrialId = null;
+        el.labFormHeading.textContent = 'Form resep (takaran per 1 cup)';
+        el.labFormStatusSub.textContent = isEceran
+          ? 'Preset aktif: 1 Cup (Creami Eceran Uji Coba)'
+          : 'Preset aktif: 1 Cup (Creami Grosir 1 kg)';
+        el.btnSaveRecipeLabel.textContent = 'Simpan ke Galeri Resep';
+
+        el.recipeNameInput.value = isEceran
+          ? 'Signature Kopi Susu Gula Aren (Creami Eceran Uji Coba)'
+          : 'Signature Kopi Susu Gula Aren (Creami Grosir 1 kg)';
+        el.recipeCategorySelect.value = 'Kopi';
+        el.recipeSellPriceInput.value = '10000';
+        el.recipeScoreSelect.value = '5';
+        el.recipeNotesInput.value = isEceran
+          ? 'Takaran 1 cup: 1 porsi Kopi Blend Siap Pakai + 20 gr Creami eceran + 20 gr Aren Golden + 80 ml Susu Ultra + 1 set kemasan & es.'
+          : 'Takaran 1 cup: 1 porsi Kopi Blend Siap Pakai + 20 gr Creami grosir 1 kg + 20 gr Aren Golden + 80 ml Susu Ultra + 1 set kemasan & es.';
+
+        state.formRows = [
+          createIngredientRowObj(BLEND_MASTER_ID, 1),
+          createIngredientRowObj(cremaId, 20),
+          createIngredientRowObj(arenId, 20),
+          createIngredientRowObj(susuId, 80),
+          createIngredientRowObj(kemasanId, 1),
+        ];
+
+        renderLabIngredientRows();
+        updateLabSummary();
+      }
+
+      function clearLabForm() {
+        state.editingTrialId = null;
+        el.labFormHeading.textContent = 'Form resep (takaran per 1 cup)';
+        el.labFormStatusSub.textContent = 'Mode buat resep baru';
+        el.btnSaveRecipeLabel.textContent = 'Simpan ke Galeri Resep';
+        el.recipeNameInput.value = '';
+        el.recipeCategorySelect.value = 'Kopi';
+        el.recipeSellPriceInput.value = '10000';
+        el.recipeScoreSelect.value = '5';
+        el.recipeNotesInput.value = '';
+        state.formPhotoDataUrl = '';
+        if (el.recipePhotoInput) el.recipePhotoInput.value = '';
+        syncPhotoPreview();
+        state.formRows = [createIngredientRowObj(BLEND_MASTER_ID, 1)];
+        renderLabIngredientRows();
+        updateLabSummary();
+      }
+
+      function openTrialInLabEditor(trial) {
+        switchTab('lab');
+        state.editingTrialId = trial.id;
+        el.labFormHeading.textContent = 'Edit resep (per 1 cup)';
+        el.labFormStatusSub.textContent = `Mengedit: ${trial.name}`;
+        el.btnSaveRecipeLabel.textContent = 'Perbarui Resep di Galeri';
+        el.recipeNameInput.value = trial.name || '';
+        el.recipeCategorySelect.value = trial.category || 'Kopi';
+        el.recipeSellPriceInput.value = String(trial.sellingPrice != null ? trial.sellingPrice : 10000);
+        el.recipeScoreSelect.value = String(trial.score || 5);
+        el.recipeNotesInput.value = trial.notes || '';
+        state.formPhotoDataUrl = trial.photoDataUrl || '';
+        syncPhotoPreview();
+        state.formRows = Array.isArray(trial.ingredients) && trial.ingredients.length
+          ? trial.ingredients.map((r) => createIngredientRowObj(r.materialId, r.qty))
+          : [createIngredientRowObj(BLEND_MASTER_ID, 1)];
+        renderLabIngredientRows();
+        updateLabSummary();
+        showToast(`Resep "${trial.name}" dibuka untuk diedit.`, 'default');
+      }
+
+      async function saveRecipeFromLab() {
+        const name = (el.recipeNameInput.value || '').trim() || `Uji Coba Resep #${state.trials.length + 1}`;
+        const trialObj = {
+          id: state.editingTrialId || `trial-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          name,
+          category: el.recipeCategorySelect.value || 'Kopi',
+          sellingPrice: Math.max(0, Number(el.recipeSellPriceInput.value) || 0),
+          score: Math.min(5, Math.max(1, Number(el.recipeScoreSelect.value) || 5)),
+          notes: (el.recipeNotesInput.value || '').trim(),
+          photoDataUrl: state.formPhotoDataUrl || '',
+          createdAt: new Date().toISOString(),
+          ingredients: state.formRows.map((r) => ({
+            id: r.id,
+            materialId: r.materialId,
+            qty: Math.max(0, Number(r.qty) || 0),
+          })),
+        };
+
+        state.trials = await saveTrialToStorage(trialObj, state.trials);
+        state.editingTrialId = trialObj.id;
+        el.labFormHeading.textContent = 'Edit resep (per 1 cup)';
+        el.labFormStatusSub.textContent = `Tersimpan: ${trialObj.name}`;
+        el.btnSaveRecipeLabel.textContent = 'Perbarui Resep di Galeri';
+
+        renderGaleriAndComparison();
+        showToast(`Resep "${trialObj.name}" tersimpan ke Galeri.`, 'ok');
+      }
+
+      // =====================================================================
+      // 10. RENDER TAB 3: GALERI & PERBANDINGAN BERDAMPINGAN
+      // =====================================================================
+      function renderGaleriAndComparison() {
+        const chosen = state.trials.filter((t) => state.compareIds.includes(t.id));
+        el.compareSelectedBadge.textContent = `${chosen.length} / 2 dipilih`;
+
+        if (chosen.length === 2) {
+          el.sideBySideCard.classList.remove('hidden');
+          const [a, b] = chosen;
+          const ea = computeSingleCupRecipe(a.ingredients, a.sellingPrice);
+          const eb = computeSingleCupRecipe(b.ingredients, b.sellingPrice);
+
+          el.sideBySideThead.innerHTML = `
+            <tr>
+              <th style="width: 105px;">Aspek</th>
+              <th>${escHtml(a.name)}</th>
+              <th>${escHtml(b.name)}</th>
+            </tr>
+          `;
+
+          const photoCell = (t) => t.photoDataUrl
+            ? `<img src="${t.photoDataUrl}" alt="${escHtml(t.name)}" style="width:100%; max-height:105px; object-fit:cover; border-radius:6px;" />`
+            : '<span style="color:var(--text-muted); font-size:0.73rem;">Belum ada foto</span>';
+
+          const ingListCell = (ec) => ec.breakdown
+            .map((x) => `${escHtml((x.mat && x.mat.name) || 'Bahan')}: <strong>${String(x.qty).replace('.', ',')} ${(x.mat && x.mat.unit) || ''}</strong> (${formatRp(x.lineCost)})`)
+            .join('<br>');
+
+          el.sideBySideTbody.innerHTML = `
+            <tr><td><strong>Foto Hasil</strong></td><td>${photoCell(a)}</td><td>${photoCell(b)}</td></tr>
+            <tr><td><strong>HPP / cup</strong></td><td><strong style="color:#92400e;">${formatRp(ea.hppPerCup)}</strong></td><td><strong style="color:#92400e;">${formatRp(eb.hppPerCup)}</strong></td></tr>
+            <tr><td><strong>Laba kotor / cup</strong></td><td><strong style="color:${ea.grossPerCup >= 0 ? '#047857' : '#be123c'};">${formatRpSigned(ea.grossPerCup)} (${ea.marginPct.toFixed(1).replace('.', ',')}%)</strong></td><td><strong style="color:${eb.grossPerCup >= 0 ? '#047857' : '#be123c'};">${formatRpSigned(eb.grossPerCup)} (${eb.marginPct.toFixed(1).replace('.', ',')}%)</strong></td></tr>
+            <tr><td><strong>Skor Rasa</strong></td><td><strong>${a.score || 5} / 5</strong></td><td><strong>${b.score || 5} / 5</strong></td></tr>
+            <tr><td><strong>Takaran 1 cup</strong></td><td style="font-size:0.74rem;">${ingListCell(ea)}</td><td style="font-size:0.74rem;">${ingListCell(eb)}</td></tr>
+            <tr><td><strong>Catatan</strong></td><td style="font-size:0.74rem;">${escHtml(a.notes || '-')}</td><td style="font-size:0.74rem;">${escHtml(b.notes || '-')}</td></tr>
+          `;
+        } else {
+          el.sideBySideCard.classList.add('hidden');
+          el.sideBySideThead.innerHTML = '';
+          el.sideBySideTbody.innerHTML = '';
+        }
+
+        el.galeriCardsGrid.innerHTML = '';
+        if (!state.trials.length) {
+          el.galeriEmptyState.classList.remove('hidden');
+          return;
+        }
+        el.galeriEmptyState.classList.add('hidden');
+
+        state.trials.forEach((trial) => {
+          const econ = computeSingleCupRecipe(trial.ingredients, trial.sellingPrice);
+          const isPicked = state.compareIds.includes(trial.id);
+
+          const card = document.createElement('article');
+          card.className = isPicked ? 'trial-item-card selected-compare' : 'trial-item-card';
+
+          if (trial.photoDataUrl) {
+            const img = document.createElement('img');
+            img.className = 'trial-photo';
+            img.src = trial.photoDataUrl;
+            img.alt = `Foto ${trial.name}`;
+            img.onerror = () => { img.style.display = 'none'; };
+            card.appendChild(img);
+          } else {
+            const emptyPhoto = document.createElement('div');
+            emptyPhoto.className = 'trial-photo-empty';
+            emptyPhoto.innerHTML = `
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Belum ada foto seduh</span>
+            `;
+            card.appendChild(emptyPhoto);
+          }
+
+          const body = document.createElement('div');
+          body.style.padding = '11px';
+          body.style.display = 'flex';
+          body.style.flexDirection = 'column';
+          body.style.gap = '7px';
+          body.style.flex = '1';
+
+          const topBar = document.createElement('div');
+          topBar.style.display = 'flex';
+          topBar.style.alignItems = 'center';
+          topBar.style.justifyContent = 'space-between';
+
+          const catBadge = document.createElement('span');
+          catBadge.className = `chip ${trial.category === 'Non-Kopi' ? 'chip-mint' : 'chip-coffee'}`;
+          catBadge.textContent = `${trial.category || 'Kopi'} · Per 1 Cup`;
+
+          const chkLabel = document.createElement('label');
+          chkLabel.style.display = 'inline-flex';
+          chkLabel.style.alignItems = 'center';
+          chkLabel.style.gap = '5px';
+          chkLabel.style.fontSize = '0.73rem';
+          chkLabel.style.fontWeight = '600';
+          chkLabel.style.cursor = 'pointer';
+
+          const chk = document.createElement('input');
+          chk.type = 'checkbox';
+          chk.checked = isPicked;
+          chk.addEventListener('change', () => {
+            if (chk.checked) {
+              if (state.compareIds.length >= 2) {
+                state.compareIds.shift();
+              }
+              state.compareIds.push(trial.id);
+            } else {
+              state.compareIds = state.compareIds.filter((x) => x !== trial.id);
+            }
+            renderGaleriAndComparison();
+          });
+
+          chkLabel.appendChild(chk);
+          chkLabel.appendChild(document.createTextNode('Bandingkan'));
+
+          topBar.appendChild(catBadge);
+          topBar.appendChild(chkLabel);
+
+          const titleEl = document.createElement('h3');
+          titleEl.style.margin = '0';
+          titleEl.style.fontSize = '0.88rem';
+          titleEl.style.fontWeight = '700';
+          titleEl.textContent = trial.name;
+
+          const statsBar = document.createElement('div');
+          statsBar.style.display = 'flex';
+          statsBar.style.justifyContent = 'space-between';
+          statsBar.style.fontSize = '0.74rem';
+          statsBar.style.padding = '5px 8px';
+          statsBar.style.borderRadius = '6px';
+          statsBar.style.backgroundColor = '#f1f5f9';
+          statsBar.innerHTML = `
+            <span>HPP: <strong>${formatRp(econ.hppPerCup)}</strong></span>
+            <span>Margin: <strong style="color:${econ.marginPct >= 0 ? '#047857' : '#be123c'};">${econ.marginPct.toFixed(1).replace('.', ',')}%</strong></span>
+            <span>Skor: <strong>${trial.score || 5}/5</strong></span>
+          `;
+
+          const notesEl = document.createElement('p');
+          notesEl.style.margin = '0';
+          notesEl.style.fontSize = '0.75rem';
+          notesEl.style.color = 'var(--text-sub)';
+          notesEl.style.flex = '1';
+          notesEl.textContent = trial.notes || 'Tanpa catatan.';
+
+          // Footer Aksi Ikon Saja: Edit (Pensil) & Hapus (Tempat Sampah)
+          const foot = document.createElement('div');
+          foot.style.display = 'flex';
+          foot.style.justifyContent = 'space-between';
+          foot.style.paddingTop = '7px';
+          foot.style.borderTop = '1px solid #e2e8f0';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'icon-btn icon-btn-edit';
+          editBtn.title = 'Edit resep';
+          editBtn.setAttribute('aria-label', `Edit ${trial.name}`);
+          editBtn.innerHTML = `
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+          `;
+          editBtn.addEventListener('click', () => openTrialInLabEditor(trial));
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'icon-btn icon-btn-delete';
+          delBtn.title = 'Hapus resep';
+          delBtn.setAttribute('aria-label', `Hapus ${trial.name}`);
+          delBtn.innerHTML = `
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          `;
+          delBtn.addEventListener('click', async () => {
+            const snapshot = JSON.parse(JSON.stringify(trial));
+            state.compareIds = state.compareIds.filter((x) => x !== trial.id);
+            if (state.editingTrialId === trial.id) clearLabForm();
+            state.trials = await deleteTrialFromStorage(trial.id, state.trials);
+            renderGaleriAndComparison();
+            if (state.activeTab === 'galeri') updateDynamicTopNavbar('galeri');
+            showToast(`"${snapshot.name}" dihapus.`, 'default', async () => {
+              state.trials = await saveTrialToStorage(snapshot, state.trials);
+              renderGaleriAndComparison();
+              if (state.activeTab === 'galeri') updateDynamicTopNavbar('galeri');
+            });
+          });
+
+          foot.appendChild(editBtn);
+          foot.appendChild(delBtn);
+
+          body.appendChild(topBar);
+          body.appendChild(titleEl);
+          body.appendChild(statsBar);
+          body.appendChild(notesEl);
+          body.appendChild(foot);
+          card.appendChild(body);
+          el.galeriCardsGrid.appendChild(card);
+        });
+      }
+
+      // =====================================================================
+      // 11. RENDER TAB 4: MASTER HARGA BAHAN
+      // =====================================================================
+      function renderMasterHargaTable() {
+        el.masterTableBody.innerHTML = '';
+        const q = (state.masterSearch || '').trim().toLowerCase();
+        const filtered = state.masterPrices.filter((m) => !q || (m.name || '').toLowerCase().includes(q));
+
+        if (!filtered.length) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = '<td colspan="5" style="text-align:center; color:var(--text-muted); padding:14px;">Tidak ada bahan yang cocok dengan pencarian.</td>';
+          el.masterTableBody.appendChild(tr);
+          return;
+        }
+
+        filtered.forEach((item) => {
+          const idx = state.masterPrices.findIndex((x) => x.id === item.id);
+          const isEdit = state.editingMasterId === item.id;
+          const isBlendAuto = item.id === BLEND_MASTER_ID;
+          const tr = document.createElement('tr');
+          if (isBlendAuto) tr.style.backgroundColor = '#fffbeb';
+
+          // Kolom Nama
+          const tdName = document.createElement('td');
+          if (isEdit && !isBlendAuto) {
+            const inp = document.createElement('input');
+            inp.type = 'text';
+            inp.className = 'input-control';
+            inp.value = item.name;
+            inp.style.minWidth = '130px';
+            inp.addEventListener('input', (e) => {
+              state.masterPrices[idx].name = e.target.value;
+            });
+            tdName.appendChild(inp);
+          } else {
+            tdName.innerHTML = isBlendAuto
+              ? `<strong>${escHtml(item.name)}</strong> <span class="chip chip-coffee" style="margin-left:4px;">Hasil Racik Kopi</span>`
+              : `<strong>${escHtml(item.name)}</strong>`;
+          }
+
+          // Kolom Harga Beli
+          const tdBuy = document.createElement('td');
+          if (isEdit && !isBlendAuto) {
+            const inp = document.createElement('input');
+            inp.type = 'number';
+            inp.className = 'input-control';
+            inp.min = '0';
+            inp.step = '50';
+            inp.value = item.buyPrice;
+            inp.style.width = '92px';
+            inp.addEventListener('input', (e) => {
+              state.masterPrices[idx].buyPrice = Math.max(0, Number(e.target.value) || 0);
+              updateUnitCell();
+            });
+            tdBuy.appendChild(inp);
+          } else {
+            tdBuy.textContent = formatRp(item.buyPrice);
+          }
+
+          // Kolom Isi Kemasan
+          const tdPack = document.createElement('td');
+          if (isEdit && !isBlendAuto) {
+            const box = document.createElement('div');
+            box.style.display = 'flex';
+            box.style.gap = '4px';
+            const qInp = document.createElement('input');
+            qInp.type = 'number';
+            qInp.className = 'input-control';
+            qInp.min = '0.01';
+            qInp.step = 'any';
+            qInp.value = item.packQty;
+            qInp.style.width = '68px';
+            qInp.addEventListener('input', (e) => {
+              const v = Number(e.target.value);
+              state.masterPrices[idx].packQty = v > 0 ? v : 1;
+              updateUnitCell();
+            });
+            const uInp = document.createElement('input');
+            uInp.type = 'text';
+            uInp.className = 'input-control';
+            uInp.value = item.unit;
+            uInp.style.width = '62px';
+            uInp.addEventListener('input', (e) => {
+              state.masterPrices[idx].unit = e.target.value;
+              updateUnitCell();
+            });
+            box.appendChild(qInp);
+            box.appendChild(uInp);
+            tdPack.appendChild(box);
+          } else {
+            tdPack.textContent = `${String(item.packQty).replace('.', ',')} ${item.unit}`;
+          }
+
+          // Kolom Harga / Satuan
+          const tdUnit = document.createElement('td');
+          tdUnit.style.fontWeight = '700';
+          tdUnit.style.color = isBlendAuto ? '#92400e' : '#047857';
+          tdUnit.style.whiteSpace = 'nowrap';
+
+          function updateUnitCell() {
+            const cur = state.masterPrices[idx];
+            tdUnit.textContent = `${formatRp(getUnitCost(cur), isBlendAuto ? 0 : 2)}/${cur.unit || 'sat'}`;
+          }
+          updateUnitCell();
+
+          // Kolom Aksi Ikon Saja
+          const tdAct = document.createElement('td');
+          tdAct.style.textAlign = 'right';
+          tdAct.style.whiteSpace = 'nowrap';
+
+          const actBox = document.createElement('div');
+          actBox.style.display = 'inline-flex';
+          actBox.style.gap = '5px';
+
+          if (isBlendAuto) {
+            const editBlendBtn = document.createElement('button');
+            editBlendBtn.type = 'button';
+            editBlendBtn.className = 'icon-btn icon-btn-edit';
+            editBlendBtn.title = 'Edit racikan kopi di tab Racik kopi';
+            editBlendBtn.setAttribute('aria-label', 'Edit racikan kopi');
+            editBlendBtn.innerHTML = `
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+            `;
+            editBlendBtn.addEventListener('click', () => switchTab('racik'));
+            actBox.appendChild(editBlendBtn);
+          } else if (isEdit) {
+            const saveBtn = document.createElement('button');
+            saveBtn.type = 'button';
+            saveBtn.className = 'icon-btn icon-btn-save';
+            saveBtn.title = 'Simpan';
+            saveBtn.setAttribute('aria-label', 'Simpan perubahan');
+            saveBtn.innerHTML = `
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            `;
+            saveBtn.addEventListener('click', () => {
+              state.masterPrices[idx].name = (state.masterPrices[idx].name || '').trim() || 'Bahan';
+              state.masterPrices[idx].unit = (state.masterPrices[idx].unit || '').trim() || 'gr';
+              state.editingMasterId = null;
+              syncBlendPriceToMaster(false);
+              renderRacikKopiSection();
+              showToast(`"${state.masterPrices[idx].name}" diperbarui.`, 'ok');
+            });
+
+            const cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'icon-btn';
+            cancelBtn.title = 'Batal';
+            cancelBtn.setAttribute('aria-label', 'Batal edit');
+            cancelBtn.innerHTML = `
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            `;
+            cancelBtn.addEventListener('click', () => {
+              state.editingMasterId = null;
+              renderMasterHargaTable();
+            });
+
+            actBox.appendChild(saveBtn);
+            actBox.appendChild(cancelBtn);
+          } else {
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'icon-btn icon-btn-edit';
+            editBtn.title = 'Edit bahan';
+            editBtn.setAttribute('aria-label', `Edit ${item.name}`);
+            editBtn.innerHTML = `
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+            `;
+            editBtn.addEventListener('click', () => {
+              state.editingMasterId = item.id;
+              renderMasterHargaTable();
+            });
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'icon-btn icon-btn-delete';
+            delBtn.title = 'Hapus bahan';
+            delBtn.setAttribute('aria-label', `Hapus ${item.name}`);
+            delBtn.innerHTML = `
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            `;
+            delBtn.addEventListener('click', () => {
+              const snap = { ...state.masterPrices[idx] };
+              const pos = idx;
+              if (state.editingMasterId === snap.id) state.editingMasterId = null;
+              state.masterPrices.splice(idx, 1);
+              writeLs(LS_MASTER_KEY, state.masterPrices);
+              renderMasterHargaTable();
+              renderLabIngredientRows();
+              updateLabSummary();
+              renderRacikKopiSection();
+              renderGaleriAndComparison();
+              showToast(`"${snap.name}" dihapus.`, 'default', () => {
+                state.masterPrices.splice(pos, 0, snap);
+                writeLs(LS_MASTER_KEY, state.masterPrices);
+                renderMasterHargaTable();
+                renderLabIngredientRows();
+                updateLabSummary();
+                renderRacikKopiSection();
+                renderGaleriAndComparison();
+              });
+            });
+
+            actBox.appendChild(editBtn);
+            actBox.appendChild(delBtn);
+          }
+
+          tdAct.appendChild(actBox);
+          tr.appendChild(tdName);
+          tr.appendChild(tdBuy);
+          tr.appendChild(tdPack);
+          tr.appendChild(tdUnit);
+          tr.appendChild(tdAct);
+          el.masterTableBody.appendChild(tr);
+        });
+      }
+
+      // =====================================================================
+      // 12. RENDER TAB 5: SIMULASI PENJUALAN HARIAN, BULANAN & BALIK MODAL
+      // =====================================================================
+      function calcSimDaily(cups, s) {
+        const c = Math.max(0, Math.round(Number(cups) || 0));
+        const omzet = c * s.sellPrice;
+        const hpp = c * s.hppPerCup;
+        const bonusActive = c >= s.minBonusCup && c > 0;
+        const bonus = bonusActive ? c * s.bonusRate : 0;
+        const staffTotal = s.fixedStaff + bonus;
+        const net = omzet - hpp - staffTotal;
+        return { c, omzet, hpp, bonusActive, bonus, staffTotal, net };
+      }
+
+      function renderSimulasiSection() {
+        const s = state.sim;
+        el.simSellInput.value = s.sellPrice;
+        el.simHppInput.value = s.hppPerCup;
+        el.simFixedStaffInput.value = s.fixedStaff;
+        el.simMinBonusCupInput.value = s.minBonusCup;
+        el.simBonusRateInput.value = s.bonusRate;
+        el.simModalInput.value = s.modalAwal;
+        el.simCupSlider.value = Math.min(75, Math.max(15, s.dailyCups));
+        el.simCupInput.value = s.dailyCups;
+
+        const d = calcSimDaily(s.dailyCups, s);
+        el.simBonusStatusBadge.textContent = d.bonusActive
+          ? `Bonus aktif (+${formatRp(d.bonus)})`
+          : `Belum bonus (< ${s.minBonusCup} cup)`;
+        el.simBonusStatusBadge.className = d.bonusActive ? 'chip chip-mint' : 'chip chip-slate';
+
+        el.simPos1Hpp.textContent = formatRp(d.hpp);
+        el.simPos1Sub.textContent = `${d.c} cup × ${formatRp(s.hppPerCup)}`;
+        el.simPos2Staff.textContent = formatRp(d.staffTotal);
+        el.simPos2Sub.textContent = `Tetap ${formatRp(s.fixedStaff)} + bonus ${formatRp(d.bonus)}`;
+        el.simPos3Net.textContent = formatRpSigned(d.net);
+        el.simPos3OmzetSub.textContent = `Dari omzet ${formatRp(d.omzet)}`;
+        el.simPos3Tile.className = d.net >= 0 ? 'stat-tile stat-tile-mint' : 'stat-tile stat-tile-rose';
+
+        ['A', 'B', 'C'].forEach((k) => {
+          const btn = k === 'A' ? el.btnMonthScenA : k === 'B' ? el.btnMonthScenB : el.btnMonthScenC;
+          btn.className = s.scenario === k ? 'btn-3d btn-3d-coffee' : 'btn-3d';
+          btn.style.flexDirection = 'column';
+          btn.style.padding = '8px 6px';
+          btn.style.fontSize = '0.73rem';
+        });
+
+        const segs = MONTHLY_SCENARIOS[s.scenario] || MONTHLY_SCENARIOS.B;
+        let mCups = 0;
+        let mOmzet = 0;
+        let mFixed = 0;
+        let mBonus = 0;
+        let mStaff = 0;
+        let mNet = 0;
+
+        segs.forEach((seg) => {
+          for (let i = 0; i < seg.days; i++) {
+            const res = calcSimDaily(seg.cups, s);
+            mCups += res.c;
+            mOmzet += res.omzet;
+            mFixed += s.fixedStaff;
+            mBonus += res.bonus;
+            mStaff += res.staffTotal;
+            mNet += res.net;
+          }
+        });
+
+        el.simMonthOmzetVal.textContent = formatRp(mOmzet);
+        el.simMonthCupsSub.textContent = `${mCups} cup / 25 hari kerja`;
+        el.simMonthStaffVal.textContent = formatRp(mStaff);
+        el.simMonthStaffSub.textContent = `Tetap ${formatRp(mFixed)} + bonus ${formatRp(mBonus)}`;
+        el.simMonthNetVal.textContent = formatRpSigned(mNet);
+        el.simMonthNetTile.className = mNet >= 0 ? 'stat-tile stat-tile-mint' : 'stat-tile stat-tile-rose';
+
+        if (s.modalAwal <= 0) {
+          el.simPaybackVal.textContent = 'Langsung balik modal';
+          el.simPaybackSub.textContent = 'Modal awal Rp0';
+        } else if (mNet > 0) {
+          const months = s.modalAwal / mNet;
+          el.simPaybackVal.textContent = `± ${months.toFixed(1).replace('.', ',')} bulan`;
+          el.simPaybackSub.textContent = `Modal ${formatRp(s.modalAwal)} ÷ ${formatRp(mNet)}/bln`;
+        } else {
+          el.simPaybackVal.textContent = 'Belum tercapai';
+          el.simPaybackSub.textContent = 'Laba bulanan masih ≤ Rp0';
+        }
+
+        writeLs(LS_SIM_KEY, s);
+      }
+
+      // =====================================================================
+      // 13. EKSPOR & IMPOR JSON
+      // =====================================================================
+      function exportBackupJson() {
+        try {
+          const data = {
+            app: 'Putra Drink Pangkalan Bun Mobile',
+            exportedAt: new Date().toISOString(),
+            masterPrices: state.masterPrices,
+            blendConfig: state.blendConfig,
+            trials: state.trials,
+            simulation: state.sim,
+          };
+          const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `putra-drink-pangkalan-bun-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('File backup JSON berhasil diunduh.', 'ok');
+        } catch (err) {
+          showToast(`Gagal ekspor JSON: ${err.message}`, 'err');
+        }
+      }
+
+      function importBackupJson(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onerror = () => showToast('Gagal membaca file JSON.', 'err');
+        reader.onload = async (ev) => {
+          try {
+            const parsed = JSON.parse(String(ev.target.result || '{}'));
+            if (!parsed || typeof parsed !== 'object') {
+              showToast('Format JSON tidak dikenali.', 'err');
+              return;
+            }
+            if (Array.isArray(parsed.masterPrices) && parsed.masterPrices.length) {
+              state.masterPrices = parsed.masterPrices.map((m, i) => ({
+                id: String(m.id || `m-imp-${Date.now()}-${i}`),
+                name: String(m.name || 'Bahan'),
+                buyPrice: Math.max(0, Number(m.buyPrice) || 0),
+                packQty: Math.max(0.01, Number(m.packQty) || 1),
+                unit: String(m.unit || 'gr'),
+                isBlendAuto: Boolean(m.isBlendAuto || m.id === BLEND_MASTER_ID),
+              }));
+              writeLs(LS_MASTER_KEY, state.masterPrices);
+            }
+            if (parsed.blendConfig && typeof parsed.blendConfig === 'object') {
+              state.blendConfig = {
+                name: String(parsed.blendConfig.name || 'Kopi Blend Siap Pakai (1 Porsi)'),
+                yieldPortions: Math.max(1, Math.round(Number(parsed.blendConfig.yieldPortions) || 5)),
+                rows: Array.isArray(parsed.blendConfig.rows) ? parsed.blendConfig.rows : createDefaultBlendConfig().rows,
+              };
+              writeLs(LS_BLEND_KEY, state.blendConfig);
+            }
+            if (Array.isArray(parsed.trials)) {
+              const normalized = parsed.trials.map((t, i) => ({
+                id: String(t.id || `t-imp-${Date.now()}-${i}`),
+                name: String(t.name || `Resep ${i + 1}`),
+                category: String(t.category || 'Kopi'),
+                sellingPrice: Math.max(0, Number(t.sellingPrice) || 10000),
+                score: Math.min(5, Math.max(1, Number(t.score) || 5)),
+                notes: String(t.notes || ''),
+                photoDataUrl: typeof t.photoDataUrl === 'string' ? t.photoDataUrl : '',
+                createdAt: String(t.createdAt || new Date().toISOString()),
+                ingredients: Array.isArray(t.ingredients) ? t.ingredients : [],
+              }));
+              writeLs(LS_TRIALS_KEY, normalized);
+              if (idbAvailable) {
+                const db = await openIndexedDb();
+                if (db) {
+                  for (const item of normalized) await idbPutTrial(db, item);
+                }
+              }
+              state.trials = normalized;
+            }
+            if (parsed.simulation && typeof parsed.simulation === 'object') {
+              state.sim = {
+                sellPrice: Math.max(0, Number(parsed.simulation.sellPrice) || 10000),
+                hppPerCup: Math.max(0, Number(parsed.simulation.hppPerCup) || 6875),
+                fixedStaff: Math.max(0, Number(parsed.simulation.fixedStaff) || 80000),
+                minBonusCup: Math.max(1, Number(parsed.simulation.minBonusCup) || 25),
+                bonusRate: Math.max(0, Number(parsed.simulation.bonusRate) || 500),
+                modalAwal: Math.max(0, Number(parsed.simulation.modalAwal) || 6500000),
+                dailyCups: Math.max(0, Number(parsed.simulation.dailyCups) || 35),
+                scenario: ['A', 'B', 'C'].includes(parsed.simulation.scenario) ? parsed.simulation.scenario : 'B',
+              };
+            }
+
+            state.editingMasterId = null;
+            state.compareIds = [];
+            syncBlendPriceToMaster(false);
+            renderRacikKopiSection();
+            renderSimulasiSection();
+            updateDynamicTopNavbar(state.activeTab);
+            showToast('Data berhasil dipulihkan dari JSON.', 'ok');
+          } catch (err) {
+            showToast(`File JSON tidak valid: ${err.message}`, 'err');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      // =====================================================================
+      // 14. INISIALISASI SAAT DOMContentLoaded
+      // =====================================================================
+      document.addEventListener('DOMContentLoaded', async () => {
+        try {
+          const probeDb = await openIndexedDb();
+          if (probeDb) {
+            idbAvailable = true;
+            el.storageEngineLabel.textContent = 'IndexedDB + LocalStorage aktif (foto & resep aman offline)';
+            try { probeDb.close(); } catch (_) {}
+          } else {
+            idbAvailable = false;
+            el.storageEngineLabel.textContent = 'LocalStorage aktif (data tersimpan di perangkat)';
+          }
+
+          const storedMaster = readLs(LS_MASTER_KEY);
+          state.masterPrices = Array.isArray(storedMaster) && storedMaster.length
+            ? storedMaster
+            : SURVEY_MASTER_2026.map((x) => ({ ...x }));
+
+          const storedBlend = readLs(LS_BLEND_KEY);
+          if (storedBlend && typeof storedBlend === 'object' && Array.isArray(storedBlend.rows) && storedBlend.rows.length) {
+            state.blendConfig = storedBlend;
+          } else {
+            state.blendConfig = createDefaultBlendConfig();
+          }
+
+          const storedSim = readLs(LS_SIM_KEY);
+          if (storedSim && typeof storedSim === 'object') {
+            state.sim = { ...state.sim, ...storedSim };
+          }
+
+          state.trials = await loadStoredTrials();
+
+          // Sinkronkan harga kopi blend ke master harga tanpa toast saat awal muat
+          syncBlendPriceToMaster(false);
+          renderRacikKopiSection();
+          loadSignaturePreset1Cup('grosir');
+          renderSimulasiSection();
+          switchTab('lab');
+
+          // Navigasi 5 Bottom Tab
+          el.tabs.lab.addEventListener('click', () => switchTab('lab'));
+          el.tabs.racik.addEventListener('click', () => switchTab('racik'));
+          el.tabs.galeri.addEventListener('click', () => switchTab('galeri'));
+          el.tabs.harga.addEventListener('click', () => switchTab('harga'));
+          el.tabs.simulasi.addEventListener('click', () => switchTab('simulasi'));
+
+          // Top Navbar Action Buttons
+          el.btnNavGoRacikKopi.addEventListener('click', () => switchTab('racik'));
+          el.btnNavSyncBlendTop.addEventListener('click', () => syncBlendPriceToMaster(true));
+          el.btnNavExportJson.addEventListener('click', exportBackupJson);
+          el.btnSimExportJson.addEventListener('click', exportBackupJson);
+          el.globalImportJsonInput.addEventListener('change', (e) => {
+            const f = e.target.files && e.target.files[0];
+            if (f) {
+              importBackupJson(f);
+              e.target.value = '';
+            }
+          });
+          el.btnNavAddBahan.addEventListener('click', () => {
+            el.newMasterName.focus();
+            el.newMasterName.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+          el.btnNavResetSim.addEventListener('click', () => {
+            state.sim = {
+              sellPrice: 10000,
+              hppPerCup: 6875,
+              fixedStaff: 80000,
+              minBonusCup: 25,
+              bonusRate: 500,
+              modalAwal: 6500000,
+              dailyCups: 35,
+              scenario: 'B',
+            };
+            renderSimulasiSection();
+            showToast('Parameter simulasi dikembalikan ke default.', 'ok');
+          });
+
+          // Event Tab 1: Lab Resep (Per 1 Cup)
+          el.btnNewBlankRecipe.addEventListener('click', clearLabForm);
+          el.btnLoadPresetGrosir.addEventListener('click', () => {
+            loadSignaturePreset1Cup('grosir');
+            showToast('Preset 1 Cup (Creami Grosir 1 kg) dimuat.', 'ok');
+          });
+          el.btnLoadPresetEceran.addEventListener('click', () => {
+            loadSignaturePreset1Cup('eceran');
+            showToast('Preset 1 Cup (Creami Eceran Uji Coba) dimuat.', 'default');
+          });
+          el.btnAddRecipeRow.addEventListener('click', () => {
+            state.formRows.push(createIngredientRowObj());
+            renderLabIngredientRows();
+            updateLabSummary();
+          });
+          el.recipeSellPriceInput.addEventListener('input', updateLabSummary);
+          el.recipePhotoInput.addEventListener('change', async (e) => {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            state.formPhotoDataUrl = await compressImageFile(f);
+            syncPhotoPreview();
+            showToast('Foto berhasil dikompresi & siap disimpan.', 'ok');
+          });
+          el.btnRemoveRecipePhoto.addEventListener('click', () => {
+            state.formPhotoDataUrl = '';
+            el.recipePhotoInput.value = '';
+            syncPhotoPreview();
+          });
+          el.btnSaveRecipeTrial.addEventListener('click', saveRecipeFromLab);
+
+          // Event Tab 2: Racik Kopi Blend
+          el.btnSyncBlendToMaster.addEventListener('click', () => syncBlendPriceToMaster(true));
+          el.btnResetDefaultBlend.addEventListener('click', () => {
+            state.blendConfig = createDefaultBlendConfig();
+            writeLs(LS_BLEND_KEY, state.blendConfig);
+            renderRacikKopiSection();
+            syncBlendPriceToMaster(true);
+          });
+          el.btnAddBlendRow.addEventListener('click', () => {
+            const defaultCoffee = findMatByIdOrKeyword('m-nescafe-classic', 'classic');
+            state.blendConfig.rows.push({
+              id: `br-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+              materialId: defaultCoffee ? defaultCoffee.id : 'm-surya-super',
+              qty: 1,
+            });
+            writeLs(LS_BLEND_KEY, state.blendConfig);
+            renderRacikKopiSection();
+          });
+          el.blendNameInput.addEventListener('input', (e) => {
+            state.blendConfig.name = e.target.value;
+            writeLs(LS_BLEND_KEY, state.blendConfig);
+          });
+          el.blendYieldPortionsInput.addEventListener('input', (e) => {
+            state.blendConfig.yieldPortions = Math.max(1, Math.round(Number(e.target.value) || 1));
+            writeLs(LS_BLEND_KEY, state.blendConfig);
+            updateBlendSummaryCards();
+          });
+          el.packNescafeGrInput.addEventListener('input', renderPackCalculator);
+          el.packDosePerCupInput.addEventListener('input', renderPackCalculator);
+
+          // Event Tab 3: Galeri & Bandingkan
+          el.btnResetComparePick.addEventListener('click', () => {
+            state.compareIds = [];
+            renderGaleriAndComparison();
+          });
+
+          // Event Tab 4: Master Harga
+          el.masterSearchInput.addEventListener('input', (e) => {
+            state.masterSearch = e.target.value || '';
+            renderMasterHargaTable();
+          });
+          el.formNewMasterItem.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = (el.newMasterName.value || '').trim();
+            const buyPrice = Math.max(0, Number(el.newMasterBuyPrice.value) || 0);
+            const packQty = Number(el.newMasterPackQty.value) || 0;
+            const unit = (el.newMasterUnit.value || 'gr').trim() || 'gr';
+            if (!name || packQty <= 0) {
+              showToast('Isi nama bahan dan jumlah kemasan (> 0).', 'err');
+              return;
+            }
+            state.masterPrices.push({
+              id: `m-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+              name,
+              buyPrice,
+              packQty,
+              unit,
+            });
+            writeLs(LS_MASTER_KEY, state.masterPrices);
+            el.newMasterName.value = '';
+            el.newMasterBuyPrice.value = '';
+            el.newMasterPackQty.value = '';
+            renderMasterHargaTable();
+            renderLabIngredientRows();
+            updateLabSummary();
+            renderRacikKopiSection();
+            showToast(`"${name}" ditambahkan ke Master Harga.`, 'ok');
+          });
+          el.btnResetSurveyMaster.addEventListener('click', () => {
+            const prev = state.masterPrices.map((x) => ({ ...x }));
+            state.editingMasterId = null;
+            state.masterPrices = SURVEY_MASTER_2026.map((x) => ({ ...x }));
+            syncBlendPriceToMaster(false);
+            renderRacikKopiSection();
+            showToast('Master Harga dikembalikan ke Survei 28-11-2026.', 'default', () => {
+              state.masterPrices = prev;
+              writeLs(LS_MASTER_KEY, state.masterPrices);
+              renderMasterHargaTable();
+              renderLabIngredientRows();
+              updateLabSummary();
+              renderRacikKopiSection();
+            });
+          });
+
+          // Event Tab 5: Simulasi & SOP
+          el.btnPullHppFromLab.addEventListener('click', () => {
+            const sell = Math.max(0, Number(el.recipeSellPriceInput.value) || 10000);
+            const econ = computeSingleCupRecipe(state.formRows, sell);
+            state.sim.sellPrice = sell;
+            state.sim.hppPerCup = Math.round(econ.hppPerCup);
+            renderSimulasiSection();
+            showToast(`HPP ${formatRp(state.sim.hppPerCup)}/cup disinkronkan dari Lab resep.`, 'ok');
+          });
+          el.simSellInput.addEventListener('input', (e) => {
+            state.sim.sellPrice = Math.max(0, Number(e.target.value) || 0);
+            renderSimulasiSection();
+          });
+          el.simHppInput.addEventListener('input', (e) => {
+            state.sim.hppPerCup = Math.max(0, Number(e.target.value) || 0);
+            renderSimulasiSection();
+          });
+          el.simFixedStaffInput.addEventListener('input', (e) => {
+            state.sim.fixedStaff = Math.max(0, Number(e.target.value) || 0);
+            renderSimulasiSection();
+          });
+          el.simMinBonusCupInput.addEventListener('input', (e) => {
+            state.sim.minBonusCup = Math.max(1, Math.round(Number(e.target.value) || 1));
+            renderSimulasiSection();
+          });
+          el.simBonusRateInput.addEventListener('input', (e) => {
+            state.sim.bonusRate = Math.max(0, Number(e.target.value) || 0);
+            renderSimulasiSection();
+          });
+          el.simModalInput.addEventListener('input', (e) => {
+            state.sim.modalAwal = Math.max(0, Number(e.target.value) || 0);
+            renderSimulasiSection();
+          });
+          el.simCupSlider.addEventListener('input', (e) => {
+            state.sim.dailyCups = Math.max(0, Math.round(Number(e.target.value) || 0));
+            renderSimulasiSection();
+          });
+          el.simCupInput.addEventListener('input', (e) => {
+            state.sim.dailyCups = Math.max(0, Math.round(Number(e.target.value) || 0));
+            renderSimulasiSection();
+          });
+          document.querySelectorAll('.sim-quick-cup').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.sim.dailyCups = Number(btn.getAttribute('data-cups')) || 35;
+              renderSimulasiSection();
+            });
+          });
+          el.btnMonthScenA.addEventListener('click', () => { state.sim.scenario = 'A'; renderSimulasiSection(); });
+          el.btnMonthScenB.addEventListener('click', () => { state.sim.scenario = 'B'; renderSimulasiSection(); });
+          el.btnMonthScenC.addEventListener('click', () => { state.sim.scenario = 'C'; renderSimulasiSection(); });
+        } catch (err) {
+          showRuntimeError(err.message || 'Gagal menjalankan aplikasi');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
